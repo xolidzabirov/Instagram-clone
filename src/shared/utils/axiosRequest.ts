@@ -18,12 +18,12 @@ axiosRequest.interceptors.request.use(
   }
 );
 
-// axiosRequest.interceptors.response.use(
-//   (response) => response,
-//   (error) => {
-//     if (error.response.status == 401) {
-//       window.location.href = "/login";
-//       localStorage.removeItem("access_token");
-//     }
-//   }
-// );
+axiosRequest.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response.status == 401) {
+      window.location.href = "/login";
+      localStorage.removeItem("access_token");
+    }
+  }
+);
