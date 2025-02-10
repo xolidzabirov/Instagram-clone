@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState } from "react"
 import {
   Dialog,
   DialogContent,
@@ -9,11 +9,11 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "../../../../shared/ui/dialog";
+} from "../../../../shared/ui/dialog"
 const Reel = ({ elem, videoRef }) => {
-  const [mute, setMute] = useState<boolean>(true);
-  const [like, setLike] = useState<boolean>(false);
-  const [save, setSave] = useState<boolean>(false);
+  const [mute, setMute] = useState<boolean>(true)
+  const [like, setLike] = useState<boolean>(false)
+  const [save, setSave] = useState<boolean>(false)
   return (
     <div className="h-screen flex p-[10px] gap-[20px] items-end justify-center snap-start w-[400px]">
       <div className="left relative flex rounded-[10px] flex-wrap shadow-[0px_0px_20px_lightgrey] items-center h-full w-[400px] object-cover=">

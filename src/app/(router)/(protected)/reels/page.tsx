@@ -4,9 +4,8 @@ import axios from "axios";
 import { useEffect, useState, useRef } from "react";
 import Reel from "./reel";
 
+let token = localStorage.getItem("access_token");
 export default function PageReels() {
-  let token = localStorage.getItem("access_token");
-
   let [data, setData] = useState([]);
   let videoRefs = useRef([]);
 
@@ -19,16 +18,16 @@ export default function PageReels() {
             Authorization: `Bearer ${token}`,
           },
         }
-      );
-      setData(data.data);
+      )
+      setData(data.data)
     } catch (error) {
-      console.error(error);
+      console.error(error)
     }
   }
 
   useEffect(() => {
-    getReels();
-  }, []);
+    getReels()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,13 +35,13 @@ export default function PageReels() {
         if (video) {
           const rect = video.getBoundingClientRect();
           if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
-            video.play()
+            video.play();
           } else {
-            video.pause()
+            video.pause();
           }
         }
-      })
-    }
+      });
+    };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -58,5 +57,5 @@ export default function PageReels() {
         ))}
       </div>
     </>
-  );
+  )
 }
