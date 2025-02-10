@@ -1,3 +1,5 @@
+'use client'
+
 import { AlignJustify, CircleUserRound, Clapperboard, Compass, Heart, Home, MessageCircleMore, Search, SquarePlus } from "lucide-react"
 
 import {
@@ -10,9 +12,11 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/shared/ui/sidebar"
+import { getToken } from "@/shared/utils/token";
 
 
 export function AppSidebar() {
+  const myId = getToken().sid;
   return (
     <Sidebar>
       <SidebarContent>
@@ -121,7 +125,7 @@ export function AppSidebar() {
             <SidebarMenu>
               <SidebarMenuItem className="w-[100%] h-[50px]">
                 <SidebarMenuButton className="h-[50px] w-[95%]" asChild>
-                  <a href='/id'>
+                  <a href={`/${myId}`}>
                     <div className="flex items-center w-[95%] ml-[5%] gap-[25px]" >
                       <CircleUserRound />
                       <span className="text-lg">Profile</span>
