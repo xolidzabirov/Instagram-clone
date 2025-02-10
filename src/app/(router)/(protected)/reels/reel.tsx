@@ -211,7 +211,6 @@ const Reel = ({ elem, videoRef }) => {
           </svg>
         </div>
         <div className="hover:text-[grey] my-[25px] flex flex-wrap justify-center hover:cursor-pointer">
-          <img src={``} alt="" />
         </div>
       </div>
     </div>
