@@ -1,7 +1,10 @@
+import creatReducer from '@/entities/create/reducers/creatSlice'
 import { configureStore } from '@reduxjs/toolkit'
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    create: creatReducer
+  },
 })
 
 export type RootState = ReturnType<typeof store.getState>
