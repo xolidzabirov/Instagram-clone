@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react";
+
 import {
   Dialog,
   DialogContent,
@@ -9,14 +10,101 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "../../../../shared/ui/dialog"
+} from "../../../../shared/ui/dialog";
+import axios from "axios";
+import Dialog_Send from "./send";
 const Reel = ({ elem, videoRef }) => {
-  const [mute, setMute] = useState<boolean>(true)
-  const [like, setLike] = useState<boolean>(false)
-  const [save, setSave] = useState<boolean>(false)
+  const [mute, setMute] = useState<boolean>(true);
+  const [like, setLike] = useState<boolean>(elem.postLike);
+  let[countlike,setcountlike]=useState<number>(elem.postLikeCount)
+  const [save, setSave] = useState<boolean>(false);
+  const [token, setToken] = useState(null);
+  let [favoritePost,setfavoritePost]=useState(elem.postFavorite)
+  const [comments, setComments] = useState(elem.comments);
+  const [comment, setComment] = useState<string>('')
+  useEffect(() => {
+    setToken(localStorage.getItem("access_token"));
+  }, []);
+
+  let [follow, setFollow] = useState(elem.isSubscriber);
+  async function addFollow() {
+    try {
+      console.log(elem.userId);
+      await axios.post(
+        `https://instagram-api.softclub.tj/FollowingRelationShip/add-following-relation-ship?followingUserId=${elem.userId}`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      )
+      setFollow(!follow);
+    } catch (error) {
+      console.error();
+    }
+  }
+
+  async function addFavorites() {
+    try {
+      await axios.post(`https://instagram-api.softclub.tj/Post/add-post-favorite`,{"postId":elem.postId},
+        {
+          headers:{Authorization: `Bearer ${token}`}
+        }
+      )
+      setfavoritePost(!favoritePost)
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  async function addLike() {
+    try {
+      await axios.post(`https://instagram-api.softclub.tj/Post/like-post?postId=${elem.postId}`,{},
+        {
+          headers:{Authorization: `Bearer ${token}`}
+        }
+      )
+      setLike(!like)
+      if(like)
+      {
+        setcountlike(countlike-1)
+      }
+      else
+      {
+        setcountlike(countlike+1)
+      }
+    } catch (error) {
+       console.error(error)
+    }
+  }
+  async function addCom() {
+    try {
+        await axios.post('https://instagram-api.softclub.tj/Post/add-comment',{comment:comment,postId:elem.postId},{
+            headers:{ Authorization: `Bearer ${token}` },
+        })
+        setComments([...comments,{comment:comment,postId:elem.postId,}])
+    } catch (error) {
+        console.error(error);
+    }
+    setComment('')
+}
+
+  async function deleteFollow() {
+    try {
+      await axios.delete(
+        `https://instagram-api.softclub.tj/FollowingRelationShip/delete-following-relation-ship?followingUserId=${elem.userId}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      setFollow(!follow);
+    } catch (error) {
+      console.error(error);
+    }
+  }
   return (
     <div className="h-screen flex p-[10px] gap-[20px] items-end justify-center snap-start w-[400px]">
-      <div className="left relative flex rounded-[10px] flex-wrap shadow-[0px_0px_20px_lightgrey] items-center h-full w-[400px] object-cover=">
+      <div className="left relative flex rounded-[10px] flex-wrap shadow-[0px_0px_10px_lightgrey] items-center h-full w-[400px] object-cover=">
         <video
           src={`https://instagram-api.softclub.tj/images/${elem.images}`}
           autoPlay
@@ -48,11 +136,44 @@ const Reel = ({ elem, videoRef }) => {
             ></path>
           </svg>
         </button>
+
+        <div className="absolute top-[510px] left-3 flex gap-[10px] items-center">
+          <div>
+            <img
+              className="w-[40px] h-[40px] rounded-sm"
+              src={`https://instagram-api.softclub.tj/images/${elem.userImage}`}
+              alt=""
+            />
+          </div>
+          <div>
+            <h1>{elem.userName}</h1>
+          </div>
+          <div>
+            {follow ? (
+              <button
+                onClick={deleteFollow}
+                className="p-[5px] border-2 text-[white] border-white rounded-xl"
+              >
+                Follow
+              </button>
+            ) : (
+              <button
+                className="p-[5px] border-2 text-[white] border-white rounded-xl"
+                onClick={addFollow}
+              >
+                Following
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="absolute top-[570px] left-3 flex gap-[10px] items-center">
+          <h1>{elem.content}</h1>
+        </div>
       </div>
-      <div className="right">
+      <div className=" absolute right-3 lg:relative lg:right-0">
         <div className="hover:text-[grey] my-[12px] flex flex-wrap justify-center hover:cursor-pointer">
           <svg
-            onClick={() => setLike(!like)}
+            onClick={addLike}
             className="hover:cursor-pointer"
             style={{ color: like ? "red" : "" }}
             fill="currentColor"
@@ -69,7 +190,7 @@ const Reel = ({ elem, videoRef }) => {
               }`}
             ></path>
           </svg>
-          <p className="w-[100%] text-center">{elem.postLikeCount}</p>
+          <p className="w-[100%] text-center">{countlike}</p>
         </div>
         <div className="hover:text-[grey] relative my-[12px] flex flex-wrap justify-center hover:cursor-pointer">
           <div>
@@ -93,9 +214,29 @@ const Reel = ({ elem, videoRef }) => {
                   ></path>
                 </svg>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[400px] sm:max-h-[450px] mt-[50px] ml-[500px]">
+              <DialogContent className="sm:max-w-[400px] sm:max-h-[450px] mt-[50px] ml-[0px] sm:ml-[500px] ">
                 <DialogHeader>
                   <DialogTitle className="text-center">Comments</DialogTitle>
+                  <div className="flex max-h-[250px] flex-wrap overflow-y-scroll">
+                    {comments.map((com) => (
+                      <div
+                        key={com.postCommentId}
+                        className="w-[100%] flex flex-shrink-0 gap-[10px] items-start"
+                      >
+                        <img
+                          className="w-[30px] h-[30px] rounded-[150px]"
+                          src={`https://instagram-api.softclub.tj/images/${com.userImage}`}
+                          alt=""
+                        />
+                        <div>
+                          <p className="font-medium text-[18px]">
+                            {com.userName}
+                          </p>
+                          <p>{com.comment}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </DialogHeader>
                 <div className="flex max-h-[250px] flex-wrap overflow-y-scroll"></div>
                 <DialogFooter>
@@ -103,11 +244,14 @@ const Reel = ({ elem, videoRef }) => {
                     <img src="" alt="" />
                     <input
                       className="bg-[#ffffff00] outline-none w-[80%]"
-                      type=""
+                      type="text"
+                      value={comment}
+                      onChange={(e)=>setComment(e.target.value)}
                       placeholder="Add comment..."
                     />
                     <svg
                       aria-label="Поделиться"
+                      onClick={addCom}
                       className="bg-[blue] hover:cursor-pointer text-white p-[7px] rounded-[150px]"
                       fill="currentColor"
                       height="35"
@@ -140,38 +284,11 @@ const Reel = ({ elem, videoRef }) => {
             <p className="w-[100%] text-center">{elem.commentCount}</p>
           </div>
         </div>
-        <div className="hover:text-[grey] relative my-[18px] flex flex-wrap justify-center hover:cursor-pointer">
-          <svg
-            aria-label="Поделиться"
-            className="x1lliihq x1n2onr6 xyb1xck"
-            fill="currentColor"
-            height="28"
-            role="img"
-            viewBox="0 0 24 24"
-            width="28"
-          >
-            <line
-              fill="none"
-              stroke="currentColor"
-              stroke-linejoin="round"
-              stroke-width="2"
-              x1="22"
-              x2="9.218"
-              y1="3"
-              y2="10.083"
-            ></line>
-            <polygon
-              fill="none"
-              points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"
-              stroke="currentColor"
-              strokeLinejoin="round"
-              stroke-width="2"
-            ></polygon>
-          </svg>
-        </div>
+        <Dialog_Send elem={elem.images} />
+        
         <div className="hover:text-[grey] my-[25px] flex flex-wrap justify-center hover:cursor-pointer">
           <svg
-            onClick={() => setSave(!save)}
+            onClick={addFavorites}
             aria-label="Сохранить"
             className="x1lliihq x1n2onr6 x5n08af"
             fill="currentColor"
@@ -180,7 +297,7 @@ const Reel = ({ elem, videoRef }) => {
             viewBox="0 0 24 24"
             width="28"
           >
-            {save ? (
+            {favoritePost ? (
               <path d="M20 22a.999.999 0 0 1-.687-.273L12 14.815l-7.313 6.912A1 1 0 0 1 3 21V3a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1Z"></path>
             ) : (
               <polygon
@@ -211,6 +328,11 @@ const Reel = ({ elem, videoRef }) => {
           </svg>
         </div>
         <div className="hover:text-[grey] my-[25px] flex flex-wrap justify-center hover:cursor-pointer">
+          <img
+            className="w-[30px] h-[30px] rounded-sm"
+            src={`https://instagram-api.softclub.tj/images/${elem.userImage}`}
+            alt=""
+          />
         </div>
       </div>
     </div>

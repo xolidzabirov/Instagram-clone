@@ -16,18 +16,20 @@ export default function PageReels() {
         {
           headers: {
             Authorization: `Bearer ${token}`,
-          },
+          }
         }
-      )
-      setData(data.data)
+      );
+      setData(data.data);
     } catch (error) {
-      console.error(error)
+      console.error(error);
     }
   }
 
+  
+
   useEffect(() => {
-    getReels()
-  }, [])
+    getReels();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,17 +47,17 @@ export default function PageReels() {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [])
+  }, []);
 
   return (
     <>
-      <div>
+      <div className=" flex flex-col items-center ">
         {data.map((e, index) => (
-          <div key={e.postId}>
-            <Reel elem={e} videoRef={(el) => (videoRefs.current[index] = el)} />
+          <div className="w-[380px] ml-[0px] lg:ml-[400px]" key={e.postId}>
+            <Reel token={token}  elem={e} videoRef={(el) => (videoRefs.current[index] = el)} />
           </div>
         ))}
       </div>
     </>
-  )
+  );
 }
