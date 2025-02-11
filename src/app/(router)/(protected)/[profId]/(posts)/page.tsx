@@ -1,26 +1,60 @@
 'use client'
 
 import { axiosRequest } from '@/shared/utils/axiosRequest'
+import { getToken } from '@/shared/utils/token';
+import { useParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 
 const ForPosts = () => {
+  const { profId } = useParams();
+  const myId = getToken().sid;
+  const idx = profId
   const [mypost, setMyPost] = useState()
+
   async function GetMyPosts() {
-    try {
-      const { data } = await axiosRequest.get('/Post/get-my-posts')
-      setMyPost(data)
-      console.log(data);
-    } catch (error) {
-      console.error(error);
+    if (myId == profId) {
+      try {
+        const { data } = await axiosRequest.get('Post/get-my-posts')
+        setMyPost(data)
+        return data
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    else {
+      try {
+        const { data } = await axiosRequest.get(`Post/get-posts?UserId=${idx}&PageNumber=1&PageSize=100`)
+        setMyPost(data.data)
+        return data.data
+      } catch (error) {
+        console.error(error);
+      }
     }
   }
+  const [arr, setArr] = useState<any[]>([])
+
   useEffect(() => {
-    GetMyPosts()
+    async function Fetch() {
+      let data = await GetMyPosts()
+      let arrs: any[] = []
+      console.log(data)
+      data.map((el: any) => {
+        el.images.map((img: any) => {
+          arrs.push(img)
+        })
+      })
+      setArr(arrs)
+    }
+    Fetch()
   }, [])
+  const [be, setBe] = useState<boolean>(false)
   return (
     <div>
-      {mypost ? <div>
+      {mypost ? <div className='flex gap-[5px] flex-wrap justify-start'>
+        {arr.map((el: any, index: any) => <div key={index} className={`h-[330px] w-[330px] border-2 flex hover:cursor-pointer justify-start items-center flex-wrap gap-[20px]`}>
+          <video src={`https://instagram-api.softclub.tj/images/${el}`} className='w-full h-full'></video>
 
+        </div>)}
       </div> :
         <div className='text-center'><br /><br />
           <svg aria-label="Фото, которыми вы делитесь, будут показываться в вашем профиле." className="x1lliihq x1n2onr6 x5n08af m-auto my-[15px]" fill="currentColor" height="62" role="img" viewBox="0 0 96 96" width="62">
