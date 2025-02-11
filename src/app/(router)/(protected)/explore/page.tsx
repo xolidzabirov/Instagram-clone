@@ -20,6 +20,7 @@ const getMediaType = (file: string) => {
 
 export default function PageExplore() {
   const [data, setData] = useState([])
+  const [play, setPlay] = useState<boolean>(false)
   const [loading, setLoading] = useState(true)
   const [modal, setModal] = useState(false)
   const [post, setPost] = useState<any>([])
@@ -68,7 +69,7 @@ export default function PageExplore() {
           <button onClick={() => setModal(false)} className="absolute top-4 right-4 text-2xl font-semibold"> &times;</button>
           <div className="bg-white rounded-lg shadow-lg relative w-[160vh] h-[95vh] flex items-start">
             {post.images.length == 1 ? <div className="h-[95vh] text-center w-[50%] bg-black flex items-center overflow-hidden justify-center">
-              {getMediaType(post.images[0]) === "video" && <video loop muted={false} autoPlay className="h-[95vh] w-[100%]" src={`${url}/images/${post.images[0]}`}></video>}
+              {getMediaType(post.images[0]) === "video" && <video loop muted={play} autoPlay className="h-[95vh] w-[100%]" src={`${url}/images/${post.images[0]}`}></video>}
               {getMediaType(post.images[0]) === "image" && <img className="" src={`${url}/images/${post.images[0]}`} />}
             </div> :
               <Carousel className="h-[95vh] text-center w-[50%] bg-black overflow-hidden">
@@ -76,7 +77,7 @@ export default function PageExplore() {
                 <CarouselContent>
                   {post.images.map((e: any) => {
                     return <CarouselItem className="h-[95vh] text-center w-[50%] bg-black flex items-center justify-center">
-                      {getMediaType(post.images[0]) === "video" && <video loop muted={false} autoPlay className="h-[95vh] w-[100%]" src={`${url}/images/${e}`}></video>}
+                      {getMediaType(post.images[0]) === "video" && <video loop autoPlay={play} className="h-[95vh] w-[100%]" src={`${url}/images/${e}`}></video>}
                       {getMediaType(post.images[0]) === "image" && <img className="" src={`${url}/images/${e}`} />}
                     </CarouselItem>
                   })}
@@ -91,9 +92,9 @@ export default function PageExplore() {
                 <button className="text-[29ox] font-semibold text-blue-600 ml-4">Subscribe</button>
               </div>
               <hr className="mt-2" />
-              <div>
+              <div className="mt-[20px]">
                 {post.comments.map((e: any) => {
-                  return <div className="flex gap-2 items-center">
+                  return <div className="flex gap-2 items-center mt-[20px]">
                     <img className="w-[40px] h-[40px] rounded-full" src={e.userImage ? `${url}/images/${e.userImage}` : "https://avatars.mds.yandex.net/i?id=9f49556a787aface1e0687b3bc1a381db206b3df-10105725-images-thumbs&n=13"} alt="" />
                     <p className="text-[20px] font-semibold">{e.userName}</p>
                     <p>{e.comment}</p>
