@@ -27,7 +27,7 @@ export default function PageExplore() {
 
   async function get() {
     try {
-      let { data } = await axios.get(`${url}/Post/get-posts?PageSize=50`, {
+      let { data } = await axios.get(`${url}/Post/get-posts?PageSize=60`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("access_token")}`
         }
@@ -37,6 +37,8 @@ export default function PageExplore() {
       console.error("Error request" + error);
     }
   }
+
+  console.log(post);
   useEffect(() => {
     get()
   }, [])
@@ -44,11 +46,11 @@ export default function PageExplore() {
 
 
   return <>
-    <div className="ml-[100px] m-auto">
+    <div className="ml-[100px] m-auto relative z-50">
 
       <div className="w-[1100px] grid grid-cols-3 p-2 m-auto gap-2 bg-gray-400">
         {data.map((e: any, i) => {
-          return <div onClick={() => {
+          return <div className="cursor-pointer" onClick={() => {
             setModal(true)
             setPost(e)
             console.log(e.images[0])
@@ -64,20 +66,41 @@ export default function PageExplore() {
       {modal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
           <button onClick={() => setModal(false)} className="absolute top-4 right-4 text-2xl font-semibold"> &times;</button>
-          <div className="bg-white rounded-lg shadow-lg relative w-[160vh] h-[95vh]">
+          <div className="bg-white rounded-lg shadow-lg relative w-[160vh] h-[95vh] flex items-start">
             {post.images.length == 1 ? <div className="h-[95vh] text-center w-[50%] bg-black flex items-center overflow-hidden justify-center">
-              {getMediaType(post.images[0]) === "video" && <video loop muted={false} autoPlay className="w-[100%] h-[100%]" src={`${url}/images/${post.images[0]}`}></video>}
-              {getMediaType(post.images[0]) === "image" && <img className="w-[100%] h-[100%]" src={`${url}/images/${post.images[0]}`} />}
+              {getMediaType(post.images[0]) === "video" && <video loop muted={false} autoPlay className="h-[95vh] w-[100%]" src={`${url}/images/${post.images[0]}`}></video>}
+              {getMediaType(post.images[0]) === "image" && <img className="" src={`${url}/images/${post.images[0]}`} />}
             </div> :
-              <Carousel>
-                <CarouselContent>
-                  <CarouselItem>...</CarouselItem>
-                  <CarouselItem>...</CarouselItem>
-                  <CarouselItem>...</CarouselItem>
-                </CarouselContent>
+              <Carousel className="h-[95vh] text-center w-[50%] bg-black overflow-hidden">
                 <CarouselPrevious />
+                <CarouselContent>
+                  {post.images.map((e: any) => {
+                    return <CarouselItem className="h-[95vh] text-center w-[50%] bg-black flex items-center justify-center">
+                      {getMediaType(post.images[0]) === "video" && <video loop muted={false} autoPlay className="h-[95vh] w-[100%]" src={`${url}/images/${e}`}></video>}
+                      {getMediaType(post.images[0]) === "image" && <img className="" src={`${url}/images/${e}`} />}
+                    </CarouselItem>
+                  })}
+                </CarouselContent>
                 <CarouselNext />
               </Carousel>}
+
+            <section className="w-[50%] p-4 text-black font-normal">
+              <div className="flex w-[100%] items-center gap-3">
+                <img className="w-[50px] h-[50px] rounded-full" src={post.userImage ? `${url}/images/${post.userImage}` : "https://avatars.mds.yandex.net/i?id=9f49556a787aface1e0687b3bc1a381db206b3df-10105725-images-thumbs&n=13"} alt="" />
+                <p className="text-[20px] font-semibold">{post.userName}</p>
+                <button className="text-[29ox] font-semibold text-blue-600 ml-4">Subscribe</button>
+              </div>
+              <hr className="mt-2" />
+              <div>
+                {post.comments.map((e: any) => {
+                  return <div className="flex gap-2 items-center">
+                    <img className="w-[40px] h-[40px] rounded-full" src={e.userImage ? `${url}/images/${e.userImage}` : "https://avatars.mds.yandex.net/i?id=9f49556a787aface1e0687b3bc1a381db206b3df-10105725-images-thumbs&n=13"} alt="" />
+                    <p className="text-[20px] font-semibold">{e.userName}</p>
+                    <p>{e.comment}</p>
+                  </div>
+                })}
+              </div>
+            </section>
           </div>
         </div>
       )}
