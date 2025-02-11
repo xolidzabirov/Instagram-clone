@@ -80,10 +80,10 @@ export default function PageReels() {
   }, [data]);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative lg:left-[400px] left-[0px] w-full h-screen overflow-hidden">
       <div
         ref={containerRef}
-        className="flex flex-col w-[100%]  items-center h-screen transition-transform duration-500 ml-[100px]"
+        className="flex flex-col w-[100%]   h-screen transition-transform duration-500 "
       >
         {data.map((e, index) => (
           <div key={e.postId} className="w-full h-screen flex justify-center items-center">
