@@ -1,4 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { axiosRequest } from "@/shared/utils/axiosRequest";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export const creatSlice = createSlice({
   name:"create",
@@ -15,6 +16,19 @@ export const creatSlice = createSlice({
     }
   }
 })
+
+export const addPost = createAsyncThunk(
+  'posts/addPost',
+  async (formData, { rejectWithValue }) => {
+    try {
+      const { data } = await axiosRequest.post('/Post/add-post', formData);
+      return data.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
+
 
 export default creatSlice.reducer
 export const { setCreateModal, setDropModal } = creatSlice.actions;
