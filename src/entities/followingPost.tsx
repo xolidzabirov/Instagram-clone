@@ -1,13 +1,12 @@
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useEffect, useState } from 'react'
-// import { Card, CardContent } from "@/shared/ui/card"
-// import {
-//     Carousel,
-//     CarouselContent,
-//     CarouselItem,
-//     CarouselNext,
-//     CarouselPrevious,
-// } from "@/shared/ui/carousel"
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from "@/shared/ui/carousel"
 
 const FollowingPost = () => {
     // url api
@@ -15,6 +14,7 @@ const FollowingPost = () => {
 
     // states
     let [followingPosts, setFollowingPosts] = useState([])
+    let [settingsModal, setSettingModal] = useState(false)
 
     // get posts
     async function getFollowingPosts() {
@@ -45,32 +45,57 @@ const FollowingPost = () => {
                                     alt=""
                                 />
                                 <p>{e.userName}</p>
-                                <p></p>
+                                <p>{e.firstName}</p>
                             </div>
-                            <svg aria-label="Дополнительно" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
+                            <svg onClick={() => setSettingModal(true)} aria-label="Дополнительно" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                 <title>Дополнительно</title>
                                 <circle cx="12" cy="12" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle>
                             </svg>
                         </div>
-                        {/* <Carousel className="w-full max-w-xs">
+                        <Carousel className="w-full max-w-xs">
                             <CarouselContent>
-                                {Array.from({ length: 5 }).map((_, index) => (
+                                {Array.from({ length: e.images.length}).map((_, index) => (
                                     <CarouselItem key={index}>
                                         <div className="p-1">
-                                            <Card>
-                                                <CardContent className="flex aspect-square items-center justify-center p-6">
-                                                    <span className="text-4xl font-semibold">{index + 1}</span>
-                                                </CardContent>
-                                            </Card>
+                                           {
+                                             e.images.map((e:any) => {
+                                                return <>
+                                                        {
+                                                            e.includes("mp4") ? <video src={e}></video> : <img src={e} alt="" />
+                                                        }
+                                                </>
+                                             })
+                                           }
                                         </div>
                                     </CarouselItem>
                                 ))}
                             </CarouselContent>
                             <CarouselPrevious />
                             <CarouselNext />
-                        </Carousel> */}
+                        </Carousel>
                     </div>
                 })
+            }
+            {
+                settingsModal && (<div className='w-[400px] m-auto bg-white shadow-[0px_0px_15px_10px_gray] border-collapse relative bottom-[460px] rounded-[10px] p-[10px_0px] '>
+                    <p className='text-center font-semibold text-[red] cursor-pointer p-[0px_0px_10px_0px] '>Complain</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[red] cursor-pointer p-[10px_0px_10px_0px] '>Cancel Following</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[8px_0px_3px_0px] '>Add to Favorites</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[8px_0px_3px_0px] '>Go to publication</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[8px_0px_3px_0px] '>Share...</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[8px_0px_3px_0px] '>Copy link</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[10px_0px_10px_0px] '>Embed on website</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[10px_0px_10px_0px] '>About the account</p>
+                    <hr />
+                    <p className='text-center font-semibold text-[black] cursor-pointer p-[8px_0px_3px_0px] ' onClick={() => setSettingModal(false)}>Cancel</p>
+                </div>)
             }
         </div>
     )

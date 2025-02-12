@@ -42,7 +42,7 @@ export default function PageHome() {
 
   return <>
     <div className="flex justify-between w-[90%] m-[0px_35px] ">
-      <div className="">
+      <div className="relative left-[80px] ">
            <Stories />
            <FollowingPost />
       </div>
@@ -109,7 +109,7 @@ export default function PageHome() {
           </div>
           <ButtonFollow click={Follow5} text={follow5 ? "Unfollow" : "Follow"} style={`p-[1px_10px] rounded-[5px] ${follow5 ? "bg-white" : "bg-blue-500"} ${follow5 ? "text-blue-500" : "white"} ${follow5 ? "border border-solid border-blue-500" : "none"} `} />
         </div>
-        <p className="w-[300px] mt-[40px] font-semibold text-[13px] text-gray-600 ">Information.Help.Press.API.Vacancies.Confidentiality.Terms and Conditions.Places.Language.Meta Verified</p>
+        <p className="w-[280px] mt-[40px] font-semibold text-[13px] text-gray-600 ">Information.Help.Press.API.Vacancies.Confidentiality.Terms and Conditions.Places.Language.Meta Verified</p>
         <p className="w-[180px] mt-[20px] font-semibold text-[13px] text-gray-600 ">© 2025 Instagram from Meta</p>
       </div>
     </div>

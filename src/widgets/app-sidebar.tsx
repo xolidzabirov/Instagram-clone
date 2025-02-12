@@ -12,9 +12,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/shared/ui/sidebar"
+ 
+import { getToken } from "@/shared/utils/token";
 import { setCreateModal, setDropModal } from "@/entities/create/reducers/creatSlice"
 import { useDispatch, useSelector } from "react-redux"
-import { getToken } from "@/shared/utils/token";
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
 import Link from "next/link"
 import Create from "@/app/(router)/(protected)/create/create"
