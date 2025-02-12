@@ -1,5 +1,13 @@
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useEffect, useState } from 'react'
+// import { Card, CardContent } from "@/shared/ui/card"
+// import {
+//     Carousel,
+//     CarouselContent,
+//     CarouselItem,
+//     CarouselNext,
+//     CarouselPrevious,
+// } from "@/shared/ui/carousel"
 
 const FollowingPost = () => {
     // url api
@@ -30,7 +38,6 @@ const FollowingPost = () => {
                         <div className="flex items-center justify-between w-[100%] ">
                             <div className="flex items-center justify-center gap-[0px] ">
                                 <img
-                                    onClick={() => setStoriesModal(true)}
                                     className="min-w-[38px] min-h-[38px] max-w-[38px] max-h-[38px] rounded-[50%] m-auto "
                                     src={e.userImage ? `https://instagram-api.softclub.tj/images/${e.userImage}`
                                         :
@@ -45,7 +52,23 @@ const FollowingPost = () => {
                                 <circle cx="12" cy="12" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle>
                             </svg>
                         </div>
-                        
+                        {/* <Carousel className="w-full max-w-xs">
+                            <CarouselContent>
+                                {Array.from({ length: 5 }).map((_, index) => (
+                                    <CarouselItem key={index}>
+                                        <div className="p-1">
+                                            <Card>
+                                                <CardContent className="flex aspect-square items-center justify-center p-6">
+                                                    <span className="text-4xl font-semibold">{index + 1}</span>
+                                                </CardContent>
+                                            </Card>
+                                        </div>
+                                    </CarouselItem>
+                                ))}
+                            </CarouselContent>
+                            <CarouselPrevious />
+                            <CarouselNext />
+                        </Carousel> */}
                     </div>
                 })
             }
