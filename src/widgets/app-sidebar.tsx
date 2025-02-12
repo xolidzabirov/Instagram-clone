@@ -23,7 +23,7 @@ import Create from "@/app/(router)/(protected)/create/create"
 export function AppSidebar() {
 
   // const { modalDrop, createModal } = useSelector((store) => store.create)
-  const myId = getToken().sid;
+  // const myId = getToken().sid;
 
   const dispatch = useDispatch()
   return (
@@ -125,7 +125,7 @@ export function AppSidebar() {
             <SidebarMenu>
               <SidebarMenuItem className="w-[100%] h-[50px]">
                 <SidebarMenuButton className="h-[50px] w-[95%]" asChild>
-                  <Link href={`/${myId}`}>
+                  <Link href={`/${`profile`}`}>
                     <div className="flex items-center w-[95%] ml-[5%] gap-[25px]" >
                       <CircleUserRound />
                       <span className="text-lg">Profile</span>
