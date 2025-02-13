@@ -60,15 +60,26 @@ export default function PageReels() {
     };
 
     const updateScroll = () => {
+      if (!containerRef.current) return;
+
       containerRef.current.style.transition = "transform 0.6s ease-out";
       containerRef.current.style.transform = `translateY(-${currentIndex.current * 100}vh)`;
 
       setTimeout(() => {
         isScrolling.current = false;
-        if (videoRefs.current[currentIndex.current]) {
-          videoRefs.current[currentIndex.current].play();
-        }
-      }, 700);
+
+        videoRefs.current.forEach((video, index) => {
+          if (video) {
+            if (index === currentIndex.current) {
+              video.play();
+            } else {
+              video.pause();
+              video.currentTime = 0;
+            }
+          }
+        });
+
+      },700);
     };
 
     window.addEventListener("wheel", handleWheel);
@@ -83,7 +94,7 @@ export default function PageReels() {
     <div className="relative lg:left-[400px] left-[0px] w-full h-screen overflow-hidden">
       <div
         ref={containerRef}
-        className="flex flex-col w-[100%]   h-screen transition-transform duration-500 "
+        className="flex flex-col w-[100%] h-screen transition-transform duration-500"
       >
         {data.map((e, index) => (
           <div key={e.postId} className="w-full h-screen flex justify-center items-center">
