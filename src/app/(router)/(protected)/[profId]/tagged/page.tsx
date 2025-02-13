@@ -2,7 +2,7 @@ import React from 'react'
 
 const ForTagged = () => {
     return (
-        <div className='text-white text-center'><br /><br /><br />
+        <div className='text-black dark:text-white text-center'><br /><br /><br />
             <svg aria-label="Фото с вами" className="x1lliihq x1n2onr6 x5n08af m-auto" fill="currentColor" height="62" role="img" viewBox="0 0 96 96" width="62">
                 <circle cx="48" cy="48" fill="none" r="47" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></circle>
                 <path d="M56.826 44.119a8.824 8.824 0 1 1-8.823-8.825 8.823 8.823 0 0 1 8.823 8.825Z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="2"></path>

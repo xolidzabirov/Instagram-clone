@@ -22,7 +22,7 @@ const Archive = () => {
         getMyStories();
     }, []);
     return (
-        <div className='mx-[100px] w-[1080px]'>
+        <div className='md:mx-[100px] mx-[10px] md:w-[1080px] w-[100%]'>
             <div>
                 <Link className='flex items-center gap-[12px] text-[21px]' href={`/${myId}`}>
                     <svg aria-label="Назад" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="20" role="img" viewBox="0 0 24 24" width="20">
@@ -42,7 +42,7 @@ const Archive = () => {
             </div>
             <span className='text-[grey] text-[13px]'>Истории из архива будут видны только вам, пока вы ими не поделитесь.</span><br /><br />
             <div>
-                {stories && stories.map((el)=><div key={el.id} className='w-[26%] hover:w-[26.5%] hover:h-[505px] hover:cursor-pointer h-[500px] border-2 flex items-center'>
+                {stories && stories.map((el)=><div key={el.id} className='md:w-[26%] w-[45%] md:hover:w-[26.5%] md:hover:h-[505px] hover:cursor-pointer md:h-[500px] h-[200px] border-2 flex items-center'>
                     <img src={`https://instagram-api.softclub.tj/images/${el.fileName}`} alt="" />
                 </div>)}
             </div>
