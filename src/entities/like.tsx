@@ -8,9 +8,7 @@ const Like = ({ postId ,like,counter}: { postId: number ,like:any,counter:any}) 
     let api = "/Post/like-post"
 
     // states
-    let [counterlike, setLike] = useState(like)
-    let [counterLIke2,setCounterLike2]=useState(counter)
-
+   
 
     // post like Function
     async function postLike() {

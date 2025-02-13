@@ -1,3 +1,5 @@
+'use client'
+
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useEffect, useRef, useState } from 'react'
 import {
@@ -11,12 +13,15 @@ import Like from './like'
 
 
 const FollowingPost = () => {
-    // url api
+     let [counterlike, setLike] = useState(like)
+     let [counterLIke2,setCounterLike2]=useState(counter)
+    
     let api = "https://instagram-api.softclub.tj/Post/get-posts"
 
-    // states
     let [followingPosts, setFollowingPosts] = useState([])
     let [settingsModal, setSettingModal] = useState(false)
+
+
 
     // pause
     const videoRef = useRef<any>(null)
@@ -92,7 +97,7 @@ const FollowingPost = () => {
                         <div className="flex items-center justify-between mt-[30px] w-[470px] ">
                             <div className="">
                                 <div className="flex  gap-[12px] ">
-                                    <Like postId={e.postId} like={e.postLike} counter={e.postLikeCount} />
+                                    <Like setCounter={setCounterLike2(e.postLikeCount)} postId={e.postId} like={e.postLike} />
                                     <div className="x1i10hfl x972fbf xcfux6l x1qhh985 xm0m39n x9f619 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz x6s0dn4 xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x1ypdohk x78zum5 xl56j7k x1y1aw1k x1sxyh0 xwib8y2 xurb0ha xcdnw81" role="button" tabindex="0"><div className="x6s0dn4 x78zum5 xdt5ytf xl56j7k">
                                         <svg aria-label="Комментировать" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                             <title>Комментировать</title>
@@ -113,7 +118,7 @@ const FollowingPost = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <p className='mt-[5 px] '>{`${e.postLikeCount} likes`}</p>
+                                <p className='mt-[5px] '>{`${e.postLikeCount} likes`}</p>
                             </div>
                             <div className="">
                                 <svg aria-label="Сохранить" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
