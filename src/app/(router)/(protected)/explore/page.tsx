@@ -203,11 +203,7 @@ export default function PageExplore() {
                 <div className=" h-[85vh] xs:h-[95vh] text-center w-[100%] xs:w-[50%] bg-black flex items-center overflow-hidden justify-center">
                   {getMediaType(data[index].images[0]) === "video" && (
                     <div>
-                      <video
-                        ref={videoRef}
-                        muted={!sound}
-                        loop
-                        onClick={togglePlayPause}
+                      <video ref={videoRef} muted={!sound}loop onClick={togglePlayPause}
                         autoPlay
                         className="h-[95vh] w-[100%]"
                         src={`${url}/images/${data[index].images[0]}`}
