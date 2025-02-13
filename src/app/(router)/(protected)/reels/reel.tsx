@@ -13,19 +13,27 @@ import {
 } from "../../../../shared/ui/dialog";
 import axios from "axios";
 import Dialog_Send from "./send";
-const Reel = ({ elem, videoRef }) => {
-  const [mute, setMute] = useState<boolean>(true);
+
+const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
   const [like, setLike] = useState<boolean>(elem.postLike);
-  let[countlike,setcountlike]=useState<number>(elem.postLikeCount)
-  const [save, setSave] = useState<boolean>(false);
+  let [countlike, setcountlike] = useState<number>(elem.postLikeCount);
   const [token, setToken] = useState(null);
-  let [favoritePost,setfavoritePost]=useState(elem.postFavorite)
+  let [favoritePost, setfavoritePost] = useState(elem.postFavorite);
   const [comments, setComments] = useState(elem.comments);
-  const [comment, setComment] = useState<string>('')
+  const [comment, setComment] = useState<string>("")
+  const [isPlaying, setIsPlaying] = useState(true)
   useEffect(() => {
     setToken(localStorage.getItem("access_token"));
-  }, []);
-
+  }, []);  
+  const togglePlayPause = () => {
+    if (isPlaying) {
+      videoRef.current?.pause()
+    } else {
+      videoRef.current?.play() 
+      console.log(videoRef.current);
+    }
+    setIsPlaying(!isPlaying)
+  }
   let [follow, setFollow] = useState(elem.isSubscriber);
   async function addFollow() {
     try {
@@ -35,10 +43,10 @@ const Reel = ({ elem, videoRef }) => {
         {},
         {
           headers: {
-            Authorization: `Bearer ${token}`
-          }
+            Authorization: `Bearer ${token}`,
+          },
         }
-      )
+      );
       setFollow(!follow);
     } catch (error) {
       console.error();
@@ -47,47 +55,52 @@ const Reel = ({ elem, videoRef }) => {
 
   async function addFavorites() {
     try {
-      await axios.post(`https://instagram-api.softclub.tj/Post/add-post-favorite`,{"postId":elem.postId},
+      await axios.post(
+        `https://instagram-api.softclub.tj/Post/add-post-favorite`,
+        { postId: elem.postId },
         {
-          headers:{Authorization: `Bearer ${token}`}
+          headers: { Authorization: `Bearer ${token}` },
         }
-      )
-      setfavoritePost(!favoritePost)
+      );
+      setfavoritePost(!favoritePost);
     } catch (error) {
       console.error(error);
     }
   }
   async function addLike() {
     try {
-      await axios.post(`https://instagram-api.softclub.tj/Post/like-post?postId=${elem.postId}`,{},
+      await axios.post(
+        `https://instagram-api.softclub.tj/Post/like-post?postId=${elem.postId}`,
+        {},
         {
-          headers:{Authorization: `Bearer ${token}`}
+          headers: { Authorization: `Bearer ${token}` },
         }
-      )
-      setLike(!like)
-      if(like)
-      {
-        setcountlike(countlike-1)
-      }
-      else
-      {
-        setcountlike(countlike+1)
+      );
+      setLike(!like);
+      if (like) {
+        setcountlike(countlike - 1);
+      } else {
+        setcountlike(countlike + 1);
       }
     } catch (error) {
-       console.error(error)
+      console.error(error);
     }
   }
   async function addCom() {
     try {
-        await axios.post('https://instagram-api.softclub.tj/Post/add-comment',{comment:comment,postId:elem.postId},{
-            headers:{ Authorization: `Bearer ${token}` },
-        })
-        setComments([...comments,{comment:comment,postId:elem.postId,}])
+      await axios.post(
+        "https://instagram-api.softclub.tj/Post/add-comment",
+        { comment: comment, postId: elem.postId },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      setComments([...comments, { comment: comment, postId: elem.postId }]);
     } catch (error) {
-        console.error(error);
+      console.error(error);
     }
-    setComment('')
-}
+    setComment("");
+  }
 
   async function deleteFollow() {
     try {
@@ -108,32 +121,43 @@ const Reel = ({ elem, videoRef }) => {
         <video
           src={`https://instagram-api.softclub.tj/images/${elem.images}`}
           autoPlay
-          muted={mute}
+          muted={globalMute}
           ref={videoRef}
           loop
-          playsInline
+          playsInline={isPlaying}
           className="h-[100%] rounded-[5px] w-[100%]"
+          onClick={togglePlayPause}
         />
         <button
-          onClick={() => setMute(!mute)}
+          onClick={toggleMute}
           className="hover:cursor-pointer bg-[#808080a0] p-[10px] rounded-[150px] absolute right-[20px] z-[2] top-[20px]"
         >
           <svg
-            aria-label="Аудио воспроизводится"
+            aria-label={globalMute ? "Аудио выключено" : "Аудио включено"}
             className="text-white"
             fill="currentColor"
             height="16"
             role="img"
-            viewBox={`${mute ? "0 0 48 48" : "0 0 24 24"}`}
+            viewBox={globalMute ? "0 0 48 48" : "0 0 24 24"}
             width="16"
           >
-            <path
-              d={`${
-                mute
-                  ? "M1.5 13.3c-.8 0-1.5.7-1.5 1.5v18.4c0 .8.7 1.5 1.5 1.5h8.7l12.9 12.9c.9.9 2.5.3 2.5-1v-9.8c0-.4-.2-.8-.4-1.1l-22-22c-.3-.3-.7-.4-1.1-.4h-.6zm46.8 31.4-5.5-5.5C44.9 36.6 48 31.4 48 24c0-11.4-7.2-17.4-7.2-17.4-.6-.6-1.6-.6-2.2 0L37.2 8c-.6.6-.6 1.6 0 2.2 0 0 5.7 5 5.7 13.8 0 5.4-2.1 9.3-3.8 11.6L35.5 32c1.1-1.7 2.3-4.4 2.3-8 0-6.8-4.1-10.3-4.1-10.3-.6-.6-1.6-.6-2.2 0l-1.4 1.4c-.6.6-.6 1.6 0 2.2 0 0 2.6 2 2.6 6.7 0 1.8-.4 3.2-.9 4.3L25.5 22V1.4c0-1.3-1.6-1.9-2.5-1L13.5 10 3.3-.3c-.6-.6-1.5-.6-2.1 0L-.2 1.1c-.6.6-.6 1.5 0 2.1L4 7.6l26.8 26.8 13.9 13.9c.6.6 1.5.6 2.1 0l1.4-1.4c.7-.6.7-1.6.1-2.2z"
-                  : "M16.636 7.028a1.5 1.5 0 10-2.395 1.807 5.365 5.365 0 011.103 3.17 5.378 5.378 0 01-1.105 3.176 1.5 1.5 0 102.395 1.806 8.396 8.396 0 001.71-4.981 8.39 8.39 0 00-1.708-4.978zm3.73-2.332A1.5 1.5 0 1018.04 6.59 8.823 8.823 0 0120 12.007a8.798 8.798 0 01-1.96 5.415 1.5 1.5 0 002.326 1.894 11.672 11.672 0 002.635-7.31 11.682 11.682 0 00-2.635-7.31zm-8.963-3.613a1.001 1.001 0 00-1.082.187L5.265 6H2a1 1 0 00-1 1v10.003a1 1 0 001 1h3.265l5.01 4.682.02.021a1 1 0 001.704-.814L12.005 2a1 1 0 00-.602-.917z"
-              }`}
-            ></path>
+            
+            {
+              globalMute && (
+                <path
+                d={ "M1.5 13.3c-.8 0-1.5.7-1.5 1.5v18.4c0 .8.7 1.5 1.5 1.5h8.7l12.9 12.9c.9.9 2.5.3 2.5-1v-9.8c0-.4-.2-.8-.4-1.1l-22-22c-.3-.3-.7-.4-1.1-.4h-.6zm46.8 31.4-5.5-5.5C44.9 36.6 48 31.4 48 24c0-11.4-7.2-17.4-7.2-17.4-.6-.6-1.6-.6-2.2 0L37.2 8c-.6.6-.6 1.6 0 2.2 0 0 5.7 5 5.7 13.8 0 5.4-2.1 9.3-3.8 11.6L35.5 32c1.1-1.7 2.3-4.4 2.3-8 0-6.8-4.1-10.3-4.1-10.3-.6-.6-1.6-.6-2.2 0l-1.4 1.4c-.6.6-.6 1.6 0 2.2 0 0 2.6 2 2.6 6.7 0 1.8-.4 3.2-.9 4.3L25.5 22V1.4c0-1.3-1.6-1.9-2.5-1L13.5 10 3.3-.3c-.6-.6-1.5-.6-2.1 0L-.2 1.1c-.6.6-.6 1.5 0 2.1L4 7.6l26.8 26.8 13.9 13.9c.6.6 1.5.6 2.1 0l1.4-1.4c.7-.6.7-1.6.1-2.2z"
+                }
+                ></path>
+              )
+            }
+            {
+             !globalMute && (
+                <path
+                d={  "M16.636 7.028a1.5 1.5 0 10-2.395 1.807 5.365 5.365 0 011.103 3.17 5.378 5.378 0 01-1.105 3.176 1.5 1.5 0 102.395 1.806 8.396 8.396 0 001.71-4.981 8.39 8.39 0 00-1.708-4.978zm3.73-2.332A1.5 1.5 0 1018.04 6.59 8.823 8.823 0 0120 12.007a8.798 8.798 0 01-1.96 5.415 1.5 1.5 0 002.326 1.894 11.672 11.672 0 002.635-7.31 11.682 11.682 0 00-2.635-7.31zm-8.963-3.613a1.001 1.001 0 00-1.082.187L5.265 6H2a1 1 0 00-1 1v10.003a1 1 0 001 1h3.265l5.01 4.682.02.021a1 1 0 001.704-.814L12.005 2a1 1 0 00-.602-.917z"
+                }
+                ></path>
+              )
+            }
           </svg>
         </button>
 
@@ -246,7 +270,7 @@ const Reel = ({ elem, videoRef }) => {
                       className="bg-[#ffffff00] outline-none w-[80%]"
                       type="text"
                       value={comment}
-                      onChange={(e)=>setComment(e.target.value)}
+                      onChange={(e) => setComment(e.target.value)}
                       placeholder="Add comment..."
                     />
                     <svg
@@ -285,7 +309,7 @@ const Reel = ({ elem, videoRef }) => {
           </div>
         </div>
         <Dialog_Send elem={elem.images} />
-        
+
         <div className="hover:text-[grey] my-[25px] flex flex-wrap justify-center hover:cursor-pointer">
           <svg
             onClick={addFavorites}
