@@ -5,9 +5,13 @@ import { useEffect, useState, useRef } from "react";
 import Reel from "./reel";
 
 let token = localStorage.getItem("access_token");
+
 export default function PageReels() {
   let [data, setData] = useState([]);
   let videoRefs = useRef([]);
+  let containerRef = useRef(null);
+  let currentIndex = useRef(0);
+  let isScrolling = useRef(false);
 
   async function getReels() {
     try {
@@ -25,39 +29,89 @@ export default function PageReels() {
     }
   }
 
-  
-
   useEffect(() => {
     getReels();
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      videoRefs.current.forEach((video) => {
-        if (video) {
-          const rect = video.getBoundingClientRect();
-          if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
-            video.play();
-          } else {
-            video.pause();
-          }
-        }
-      });
+    const handleWheel = (event) => {
+      if (!containerRef.current || isScrolling.current) return;
+      isScrolling.current = true;
+
+      if (event.deltaY > 0 && currentIndex.current < data.length - 1) {
+        currentIndex.current += 1;
+      } else if (event.deltaY < 0 && currentIndex.current > 0) {
+        currentIndex.current -= 1;
+      }
+
+      updateScroll();
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const handleKeyDown = (event) => {
+      if (!containerRef.current || isScrolling.current) return;
+      isScrolling.current = true;
+
+      if (event.key === "ArrowDown" && currentIndex.current < data.length - 1) {
+        currentIndex.current += 1;
+      } else if (event.key === "ArrowUp" && currentIndex.current > 0) {
+        currentIndex.current -= 1;
+      }
+      updateScroll();
+    };
+
+    const updateScroll = () => {
+      if (!containerRef.current) return;
+
+      containerRef.current.style.transition = "transform 0.6s ease-out";
+      containerRef.current.style.transform = `translateY(-${currentIndex.current * 100}vh)`;
+
+      setTimeout(() => {
+        isScrolling.current = false;
+
+        videoRefs.current.forEach((video, index) => {
+          if (video) {
+            if (index === currentIndex.current) {
+              video.play();
+            } else {
+              video.pause();
+              video.currentTime = 0;
+            }
+          }
+        });
+
+      },700);
+    };
+
+    window.addEventListener("wheel", handleWheel);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [data]);
 
   return (
-    <>
-      <div className=" flex flex-col items-center ">
+    <div className="relative lg:left-[400px] left-[0px] w-full h-screen overflow-hidden">
+      <div
+        ref={containerRef}
+        className="flex flex-col w-[100%] h-screen transition-transform duration-500"
+      >
         {data.map((e, index) => (
-          <div className="w-[380px] ml-[0px] lg:ml-[400px]" key={e.postId}>
-            <Reel token={token}  elem={e} videoRef={(el) => (videoRefs.current[index] = el)} />
+          <div key={e.postId} className="w-full h-screen flex justify-center items-center">
+            <Reel
+              token={token}
+              elem={e}
+              videoRef={(el) => (videoRefs.current[index] = el)}
+              onEnded={() => {
+                if (currentIndex.current < data.length - 1) {
+                  currentIndex.current += 1;
+                  updateScroll();
+                }
+              }}
+            />
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 }
