@@ -121,10 +121,10 @@ const LayoutForPosts = ({ children }: any) => {
         }
     }
     return (
-        <div className="w-[1000px] mx-[130px] text-white">
-            <div className="top flex justify-center items-center gap-[100px]">
-                <img className='w-[160px] rounded-[150px] h-[160px] border-2' src={`https://instagram-api.softclub.tj/images/${user.image}`} alt="alo" />
-                <div className="right">
+        <div className="md:w-[80%] w-[100%] m-auto text-white">
+            <div className="top flex justify-center items-center md:gap-[100px] gap-[20px]">
+                <img className='md:w-[150px] w-[100px] md:h-[150px] h-[100px] rounded-[150px]' src={`https://instagram-api.softclub.tj/images/${user.image}`} alt="alo" />
+                <div className="right text-[14px] md:text-[16px]">
                     <div className="flex gap-[10px] items-center">
                         <Dialog>
                             <DialogTrigger asChild>
@@ -212,7 +212,7 @@ const LayoutForPosts = ({ children }: any) => {
                             </DialogContent>
                         </Dialog>
                     </div>
-                    <div className="flex gap-[50px] text-[18px] my-[20px]">
+                    <div className="flex gap-[50px] md:text-[18px] text-center text-[14px] my-[20px]">
                         <p>{user.postCount} публикаций</p>
                         <Dialog>
                             <DialogTrigger asChild>
@@ -276,13 +276,13 @@ const LayoutForPosts = ({ children }: any) => {
                 </div>
             </div>
             <div className="m-[50px_40px] mb-[55px]">
-                <div className="border-[1px] border-[grey] h-[87px] w-[87px] rounded-[150px] p-[3px]">
-                    <div className="bg-[#1e1e1e] h-[80px] w-[80px] rounded-[150px] flex justify-center items-center">
-                        <svg aria-label="Значок Плюс" className="x1lliihq x1n2onr6 text-[grey] x10xgr34" fill="currentColor" height="44" role="img" viewBox="0 0 24 24" width="44">
+                <div className="border-[1px] border-[grey] md:h-[87px] h-[50px] md:w-[87px] w-[50px] rounded-[150px] p-[3px]">
+                    <div className="bg-[#1e1e1e] md:h-[80px] h-[42px] md:w-[80px] w-[42px] rounded-[150px] flex justify-center items-center">
+                        <svg aria-label="Значок Плюс" className="x1lliihq x1n2onr6 text-[grey] md:w-[44px] w-[20px] md:h-[44px] h-[20px] x10xgr34" fill="currentColor" height="44" role="img" viewBox="0 0 24 24" width="44">
                             <path d="M21 11.3h-8.2V3c0-.4-.3-.8-.8-.8s-.8.4-.8.8v8.2H3c-.4 0-.8.3-.8.8s.3.8.8.8h8.2V21c0 .4.3.8.8.8s.8-.3.8-.8v-8.2H21c.4 0 .8-.3.8-.8s-.4-.7-.8-.7z"></path>
                         </svg>
                     </div>
-                    <p className="text-[14px] text-center my-[14px]">Добавить</p>
+                    <p className="md:text-[14px] text-[12px] text-center my-[14px]">Добавить</p>
                 </div>
             </div>
             <div className="flex gap-[50px] border-t-[1px] justify-center text-center">
@@ -295,7 +295,7 @@ const LayoutForPosts = ({ children }: any) => {
                         <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="21" x2="3" y1="14.985" y2="14.985"></line>
                     </svg>
                     Публикации</Link></div>
-                <div className={`${profId === myId ? 'block' : 'hidden'}`}><Link className={`flex text-[grey] ${rout == `/${idx}/saved` && 'text-white border-t-[1.50px] border-white'} items-center py-[15px] text-[17px] gap-[8px]`} href={`/${idx}/saved`}>
+                <div className={`${profId === myId ? 'block' : 'hidden'} md:block hidden`}><Link className={`flex text-[grey] ${rout == `/${idx}/saved` && 'text-white border-t-[1.50px] border-white'} items-center py-[15px] text-[17px] gap-[8px]`} href={`/${idx}/saved`}>
                     <svg aria-label className="x1lliihq x1n2onr6 x1roi4f4" fill="currentColor" height="15" role="img" viewBox="0 0 24 24" width="15">
                         <polygon fill="none" points="20 21 12 13.44 4 21 4 3 20 3 20 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polygon>
                     </svg>
