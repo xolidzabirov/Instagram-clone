@@ -115,7 +115,7 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
     }
   }
   return (
-    <div className="h-[650px] flex p-[10px] gap-[20px] items-end justify-center snap-start w-[400px]">
+    <div className="h-screen flex p-[10px] gap-[20px] items-end justify-center snap-start w-[400px]">
       <div className="left relative flex rounded-[15px] shadow-[0px_0px_20px_#c7c4c4]  items-center h-full w-[400px] object-cover=">
         <video
           src={`https://instagram-api.softclub.tj/images/${elem.images}`}
@@ -169,19 +169,19 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
             />
           </div>
           <div>
-            <h1>{elem.userName}</h1>
+            <h1 className="text-[grey]">{elem.userName}</h1>
           </div>
           <div>
             {follow ? (
               <button
                 onClick={deleteFollow}
-                className="p-[5px] border-2 text-[white] border-white rounded-xl"
+                className="p-[5px] border-2 text-[grey] border-[grey] rounded-xl"
               >
                 Follow
               </button>
             ) : (
               <button
-                className="p-[5px] border-2 text-[white] border-white rounded-xl"
+                className="p-[5px] border-2 text-[grey] border-[grey] rounded-xl"
                 onClick={addFollow}
               >
                 Following
