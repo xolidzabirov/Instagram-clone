@@ -24,30 +24,19 @@ const Stories = () => {
         try {
             let { data } = await axiosRequest.get(api)
             console.log(data)
-            const stories = data.map((post: any) => (
+            const stories = data?.map((post: any) => (
                 {
-                    url: post.images[0] ? `https://instagram-api-softclub.tj/images/${post.images[0]}` : "",
+                    url: `https://instagram-api-softclub.tj/images/${post.stories.liked}`,
                     duration: 5000,
                     header: {
                         heading: post.userName,
                         subheading: post.content,
                         profileImage: post.userImage,
-                    },
-                    seeMore: <SeeMoreComponent />,
-                    seeMoreCollapsed: <CustomCollapsedComponent />,
-                }))
-               console.log(stories)
-            const SeeMoreComponent = () => (
-                <div>
-                    <button>See More</button>
-                </div>          
-            );
-
-            const CustomCollapsedComponent = () => (
-                <div>
-                    <button>See Less</button>
-                </div>
-            );
+                    }
+                }
+            ))
+            console.log(stories)
+     
             setStories(stories)
             setLogoStory(data)
         } catch (error) {
@@ -63,7 +52,7 @@ const Stories = () => {
     return (
         <>
             {
-                storiesModal && (<div className='bg-gray-600 bg-cover bg-center text-white w-[100%] h-[100%] fixed z-[100] left-0 top-0 '>
+                storiesModal && (<div className='bg-gray-950 bg-cover bg-center text-white w-[100%] h-[100%] fixed z-[100] left-0 top-0 '>
                     <div className="flex items-center justify-between w-[98%] m-[15px_auto] ">
                         <div className="xjbqb8w x1ypdohk xw7yly9 xktsk01 x1yztbdb x1d52u69 x10l6tqk x13vifvy x17qophe"><a className="x1i10hfl xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xt0psk2 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r xexx8yu x4uap5 x18d9i69 xkhd6sd x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz _a6hd" href="/" role="link"><i data-visualcompletion="css-img" aria-label="Instagram" className="inline-block w-[103px] h-[29px] bg-no-repeat" role="img" style={{ backgroundImage: "url('https://static.cdninstagram.com/rsrc.php/v4/yf/r/vI_SRjDNEcR.png')" }}></i></a></div>
                         <svg aria-label="Закрыть" className="x1lliihq x1n2onr6 x9bdzbf " fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24" onClick={() => setStoriesModal(false)}><title>Закрыть</title><polyline fill="none" points="20.643 3.357 12 12 3.353 20.647" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" x1="20.649" x2="3.354" y1="20.649" y2="3.354"></line></svg>
