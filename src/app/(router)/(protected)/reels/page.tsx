@@ -103,7 +103,7 @@ export default function PageReels() {
     
 
     return (
-      <div className="relative lg:left-[400px] left-[0px] w-full h-screen overflow-hidden">
+      <div className="relative  lg:left-[400px] left-[0px] w-full h-[620px] overflow-hidden">
         <div
           ref={containerRef}
           className="flex flex-col w-[100%] h-[620px] transition-transform duration-500"
