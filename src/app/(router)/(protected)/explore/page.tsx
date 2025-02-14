@@ -105,9 +105,7 @@ export default function PageExplore() {
 
   async function get() {
     try {
-      let { data } = await axiosRequest.get(
-        `${url}/Post/get-posts?PageSize=78`
-      );
+      let { data } = await axiosRequest.get(`/Post/get-posts?PageSize=78`);
       setData(data.data);
     } catch (error) {
       console.error("Error request" + error);
@@ -122,7 +120,7 @@ export default function PageExplore() {
 
   return (
     <>
-      <div className="relative z-50">
+      <div className="relative z-50 max-w-[1100px]">
         <div className="w-[100%] xs:w-[1000px] grid xs:grid-cols-3 grid-cols-3 border-none p-2 m-auto gap-2 bg-gray-400">
           {data.map((e: any, i: number) => {
             return (<div
@@ -560,7 +558,7 @@ export default function PageExplore() {
                 {users.map((e: any) => {
                   return (
                     <div className="flex items-center mt-[15px] justify-between text-[15px]">
-                      <div className="flex items-center">
+                      <div className="flex items-center gap-2">
                         <img
                           className="w-[70px] h-[70px] rounded-full"
                           src={e.avatar ? `${url}/images/${e.avatar}` : "https://avatars.mds.yandex.net/i?id=9f49556a787aface1e0687b3bc1a381db206b3df-10105725-images-thumbs&n=13"} alt="" />
