@@ -48,7 +48,7 @@ export function AppSidebar() {
 
   return (
     <div>
-      {isDrawerOpen == false ? <Sidebar>
+      {isDrawerOpen == false ? <Sidebar className="no-scrollbar">
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>
@@ -197,7 +197,7 @@ export function AppSidebar() {
         </SidebarContent>
       </Sidebar>
         :
-        <Sidebar style={{ width: "80px" }} className="overflow-x-hidden">
+        <Sidebar style={{ width: "80px" }} className="no-scrollbar overflow-x-hidden">
           <SidebarContent>
             <SidebarGroup>
               <SidebarGroupLabel>
