@@ -8,7 +8,7 @@ import Link from "next/link"
 import { useRef, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 
-export default function Create() {
+export default function Create({isOpen}: {isOpen:boolean}) {
 
   const dispatch = useDispatch()
 
@@ -217,7 +217,7 @@ export default function Create() {
         <Link href='/'>
           <div className="flex items-center w-[95%] ml-[8%] gap-[25px]" >
             <SquarePlus />
-            <span className="text-lg">Create</span>
+            {isOpen ? ""  : <span className="text-lg">Create</span>}
           </div>
         </Link>
       </PopoverTrigger>
