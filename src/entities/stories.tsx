@@ -26,7 +26,7 @@ const Stories = () => {
             console.log(data)
             const stories = data?.map((post: any) => (
                 {
-                    url: `https://instagram-api-softclub.tj/images/${post.stories.liked}`,
+                    url: `https://instagram-api-softclub.tj/images/${post.stories.fileName}`,
                     duration: 5000,
                     header: {
                         heading: post.userName,

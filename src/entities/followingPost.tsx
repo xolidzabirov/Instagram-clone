@@ -10,7 +10,6 @@ import {
     CarouselPrevious,
 } from "@/shared/ui/carousel"
 import Like from './like'
-import Counter from './counter'
 
 
 const FollowingPost = () => {
@@ -49,7 +48,7 @@ const FollowingPost = () => {
         } catch (error) {
             console.error(error);
         }
-    }   
+    }
 
     useEffect(() => {
         getFollowingPosts()
@@ -58,7 +57,7 @@ const FollowingPost = () => {
         <div className='w-[430px] m-auto '>
             {
                 followingPosts.map((e: any) => {
-                    return <div key={e.userId} className='w-[500px] h-[550px] mb-[40px] mt-[90px] relative right-[100px] lg:right-[50px] p-[10px_20px] '>
+                    return <div key={e.userId} className='w-[500px] h-[550px] mb-[40px] mt-[90px] relative right-[50px] p-[10px_20px] '>
                         <div className="flex items-center justify-between w-[470px] ">
                             <div className="flex items-center justify-center gap-[10px] mb-[10px] ">
                                 <img
@@ -134,7 +133,7 @@ const FollowingPost = () => {
                             <CarouselPrevious />
                             <CarouselNext />x
                         </Carousel> */}
-                        <div className="flex items-center justify-between mt-[30px] w-[470px] ">
+                        <div className="flex justify-between mt-[30px] w-[470px] ">
                             <div className="">
                                 <div className="flex ">
                                     <Like postLikeCount={e.postLikeCount} postLike={e.postLike} postId={e.postId} />
@@ -143,7 +142,7 @@ const FollowingPost = () => {
                                             <title>Комментировать</title>
                                             <path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
                                             </path>
-                                        </svg>
+                                         </svg>
                                     </div>
                                     </div>
                                     <div className="x1i10hfl x1qjc9v5 xjbqb8w xjqpnuy xa49m3k xqeqjp1 x2hbi6w x13fuv20 xu3j5b3 x1q0q8m5 x26u7qi x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli x1n2onr6 x16tdsg8 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1o1ewxj x3x9cwd x1e5q0jg x13rtm0m x3nfvp2 x1q0g3np x87ps6o x1lku1pv x1a2a7pz x1mywscw x1y1aw1k x1sxyh0 xwib8y2 xurb0ha relative left-[18px] " role="button" tabindex="0">
