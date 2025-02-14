@@ -16,10 +16,10 @@ const Like = ({ postId, postLike, postLikeCount }: { postId: number | string, po
     async function postLike2() {
         try {
             await axiosRequest.post(`${api}?postId=${postId}`)
-            if (like) {
-                setCounterLike(counterLike+1)
-            } else {
-                setCounterLike(counterLike-1)
+            if (like && counterLike >= 0) {
+                setCounterLike(counterLike + 1)
+            } else if(counterLike >= 1) {
+                setCounterLike(counterLike - 1)
             }
         } catch (error) {
             console.error(error);

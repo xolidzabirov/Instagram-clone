@@ -49,7 +49,7 @@ const FollowingPost = () => {
         } catch (error) {
             console.error(error);
         }
-    }
+    }   
 
     useEffect(() => {
         getFollowingPosts()
@@ -58,7 +58,7 @@ const FollowingPost = () => {
         <div className='w-[430px] m-auto '>
             {
                 followingPosts.map((e: any) => {
-                    return <div key={e.userId} className='w-[500px] h-[550px] mb-[40px] mt-[90px] relative right-[50px] p-[10px_20px] '>
+                    return <div key={e.userId} className='w-[500px] h-[550px] mb-[40px] mt-[90px] relative right-[100px] lg:right-[50px] p-[10px_20px] '>
                         <div className="flex items-center justify-between w-[470px] ">
                             <div className="flex items-center justify-center gap-[10px] mb-[10px] ">
                                 <img
@@ -85,8 +85,10 @@ const FollowingPost = () => {
                         <div className="p-1">
                             {
                                 e.images[0].includes("mp4") ? <div className="bg-black w-[470px] h-[400px] relative left-[] rounded-[5px] ">
-                                    <video className='w-full h-full ' onClick={() => togglePlayPause()} ref={videoRef} muted={!sound} loop src={`https://instagram-api.softclub.tj/images/${e.images[0]}`}></video>
-                                    {sound ? (
+                                    <video className='w-full h-full ' onClick={() => togglePlayPause()} ref={videoRef}
+                                        // muted={!sound}
+                                        loop src={`https://instagram-api.softclub.tj/images/${e.images[0]}`}></video>
+                                    {/* {sound ? (
                                         <svg
                                             onClick={() => setSound(false)}
                                             aria-label="Аудио воспроизводится"
@@ -118,7 +120,7 @@ const FollowingPost = () => {
                                                 fill-rule="evenodd"
                                             ></path>
                                         </svg>
-                                    )}
+                                    )} */}
                                 </div>
                                     :
                                     <div className="bg-black w-[470px] h-[400px] relative left-[] rounded-[5px] ">

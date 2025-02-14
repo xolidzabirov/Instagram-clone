@@ -51,9 +51,8 @@ const ForPosts = () => {
   return (
     <div>
       {mypost ? <div className='flex gap-[5px] flex-wrap justify-start'>
-        {arr.map((el: any, index: any) => <div key={index} className={`h-[330px] w-[330px] border-2 flex hover:cursor-pointer justify-start items-center flex-wrap gap-[20px]`}>
+        {arr.map((el: any, index: any) => <div key={index} className={`md:h-[330px] md:w-[330px] h-[200px] w-[200px] border-2 flex hover:cursor-pointer justify-center items-center`}>
           <video src={`https://instagram-api.softclub.tj/images/${el}`} className='w-full h-full'></video>
-
         </div>)}
       </div> :
         <div className='text-center'><br /><br />

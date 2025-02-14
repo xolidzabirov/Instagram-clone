@@ -12,6 +12,18 @@ export default function PageReels() {
   let containerRef = useRef(null);
   let currentIndex = useRef(0);
   let isScrolling = useRef(false);
+  const [globalMute, setGlobalMute] = useState(true)
+ 
+  useEffect(() => {
+      const videos = document.querySelectorAll("video");
+      videos.forEach((video) => {
+        video.muted = globalMute;
+      });
+    }, [globalMute]);
+
+    const toggleMute = () => {
+      setGlobalMute(!globalMute);
+    }
 
   async function getReels() {
     try {
@@ -47,67 +59,69 @@ export default function PageReels() {
       updateScroll();
     };
 
-    const handleKeyDown = (event) => {
-      if (!containerRef.current || isScrolling.current) return;
-      isScrolling.current = true;
+      const handleKeyDown = (event) => {
+        if (!containerRef.current || isScrolling.current) return;
+        isScrolling.current = true;
 
-      if (event.key === "ArrowDown" && currentIndex.current < data.length - 1) {
-        currentIndex.current += 1;
-      } else if (event.key === "ArrowUp" && currentIndex.current > 0) {
-        currentIndex.current -= 1;
+        if (event.key === "ArrowDown" && currentIndex.current < data.length - 1) {
+          currentIndex.current += 1
+        } else if (event.key === "ArrowUp" && currentIndex.current > 0) {
+          currentIndex.current -= 1
+        }
+        updateScroll()
       }
-      updateScroll();
-    };
+      const updateScroll = () => {
+        if (!containerRef.current) return;
 
-    const updateScroll = () => {
-      if (!containerRef.current) return;
+        containerRef.current.style.transition = "transform 0.6s ease-out"
+        containerRef.current.style.transform = `translateY(-${currentIndex.current * 100}vh)`
 
-      containerRef.current.style.transition = "transform 0.6s ease-out";
-      containerRef.current.style.transform = `translateY(-${currentIndex.current * 100}vh)`;
+        setTimeout(() => {
+          isScrolling.current = false;
 
-      setTimeout(() => {
-        isScrolling.current = false;
-
-        videoRefs.current.forEach((video, index) => {
-          if (video) {
-            if (index === currentIndex.current) {
-              video.play();
-            } else {
-              video.pause();
-              video.currentTime = 0;
+          videoRefs.current.forEach((video, index) => {
+            if (video) {
+              if (index === currentIndex.current) {
+                video.play();
+              } else {
+                video.pause();
+                video.currentTime = 0;
+              }
             }
-          }
-        });
+          })
+        },700)
+      }
 
-      },700);
-    };
+      window.addEventListener("wheel", handleWheel);
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        window.removeEventListener("wheel", handleWheel);
+        window.removeEventListener("keydown", handleKeyDown);
+      };
+    }, [data]);
 
-    window.addEventListener("wheel", handleWheel);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [data]);
+    
 
-  return (
-    <div className="relative lg:left-[400px] left-[0px] w-full h-screen overflow-hidden">
-      <div
-        ref={containerRef}
-        className="flex flex-col w-[100%] h-screen transition-transform duration-500"
-      >
-        {data.map((e, index) => (
-          <div key={e.postId} className="w-full h-screen flex justify-center items-center">
-            <Reel
-              token={token}
-              elem={e}
-              videoRef={(el) => (videoRefs.current[index] = el)}
-              onEnded={() => {
-                if (currentIndex.current < data.length - 1) {
-                  currentIndex.current += 1;
-                  updateScroll();
-                }
-              }}
+    return (
+      <div className="relative lg:left-[400px] left-[0px] w-full h-screen overflow-hidden">
+        <div
+          ref={containerRef}
+          className="flex flex-col w-[100%] h-screen transition-transform duration-500"
+        >
+          {data.map((e, index) => (
+            <div key={e.postId} className="w-full h-screen flex justify-center items-center">
+              <Reel
+                token={token}
+                elem={e}
+                videoRef={(el) => (videoRefs.current[index] = el)}
+                onEnded={() => {
+                  if (currentIndex.current < data.length - 1) {
+                    currentIndex.current += 1;
+                    updateScroll();
+                  }
+                }}
+                toggleMute={toggleMute}
+                globalMute={globalMute}
             />
           </div>
         ))}
