@@ -52,7 +52,6 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
       console.error();
     }
   }
-
   async function addFavorites() {
     try {
       await axios.post(
@@ -164,7 +163,7 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
         <div className="absolute top-[510px] left-3 flex gap-[10px] items-center">
           <div>
             <img
-              className="w-[40px] h-[40px] rounded-sm"
+              className="w-[40px] h-[40px] rounded-full"
               src={`https://instagram-api.softclub.tj/images/${elem.userImage}`}
               alt=""
             />
