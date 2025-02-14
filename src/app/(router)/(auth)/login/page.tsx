@@ -17,9 +17,16 @@ export default function Login() {
     setLoading(true);
     setLoginError("");
     try {
-      let {data} = await axios.post("https://instagram-api.softclub.tj/Account/login", { userName: name, password: password,});
-      router.push("/");
-      localStorage.setItem("access_token", data.data);
+      let {data} = await axios.post("https://instagram-api.softclub.tj/Account/login", { userName: name, password: password,},);
+      
+      localStorage.setItem("access_token", data.data)
+      
+    let token=localStorage.getItem("access_token")
+           if(token)
+      {
+        router.push('/')
+      }
+
       setLoading(false);
     } catch (error) {
       console.error(error);
