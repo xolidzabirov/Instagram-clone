@@ -1,9 +1,11 @@
 import creatReducer from '@/entities/create/reducers/creatSlice'
 import { configureStore } from '@reduxjs/toolkit'
+import searchReducer from '@/entities/search/reducers/searchSlice'
 
 export const store = configureStore({
   reducer: {
-    create: creatReducer
+    create: creatReducer,
+    search: searchReducer
   },
 })
 
