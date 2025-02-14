@@ -115,7 +115,7 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
     }
   }
   return (
-    <div className="h-screen flex p-[10px] gap-[20px] items-end justify-center snap-start w-[400px]">
+    <div className="h-[650px] flex p-[10px] gap-[20px] items-end justify-center snap-start w-[400px]">
       <div className="left relative flex rounded-[15px] shadow-[0px_0px_20px_#c7c4c4]  items-center h-full w-[400px] object-cover=">
         <video
           src={`https://instagram-api.softclub.tj/images/${elem.images}`}
