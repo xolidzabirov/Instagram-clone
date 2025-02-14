@@ -106,10 +106,10 @@ export default function PageReels() {
       <div className="relative  lg:left-[400px] left-[0px] w-full h-[620px] overflow-hidden">
         <div
           ref={containerRef}
-          className="flex flex-col w-[100%] h-[620px] transition-transform duration-500"
+          className="flex flex-col w-[100%] h-[600px] p-[0px] m-[0px] transition-transform duration-500"
         >
           {data.map((e, index) => (
-            <div key={e.postId} className="w-full h-screen flex justify-center items-center">
+            <div key={e.postId} className="w-full h-[680px] flex justify-center items-center">
               <Reel
                 token={token}
                 elem={e}
