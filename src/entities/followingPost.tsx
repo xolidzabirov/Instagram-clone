@@ -10,6 +10,7 @@ import {
     CarouselPrevious,
 } from "@/shared/ui/carousel"
 import Like from './like'
+import Favorite from './favorite'
 
 
 const FollowingPost = () => {
@@ -159,11 +160,7 @@ const FollowingPost = () => {
                                 </div>
                             </div>
                             <div className="">
-                                <svg aria-label="Сохранить" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
-                                    <title>Сохранить</title>
-                                    <polygon fill="none" points="20 21 12 13.44 4 21 4 3 20 3 20 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                                    </polygon>
-                                </svg>
+                                <Favorite />
                             </div>
                         </div>
                         <p className='w-[470px] h-[2px] bg-gray-300 mt-[60px] m-[35px_0px] '></p>

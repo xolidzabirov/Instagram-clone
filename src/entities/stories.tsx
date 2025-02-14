@@ -9,6 +9,7 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/shared/ui/carousel"
+import { todo } from 'node:test';
 
 const Stories = () => {
     // url api story
@@ -17,26 +18,31 @@ const Stories = () => {
     // states
     let [stories, setStories] = useState([])
     let [logoStory, setLogoStory] = useState([])
-    let [storiesModal, setStoriesModal] = useState(false)
+    let [storiesModal, setStoriesModal] = useState<boolean>(false)
+    let [soundStory, setSoundStory] = useState<boolean>(false)
 
     // get story
     async function getStories() {
         try {
             let { data } = await axiosRequest.get(api)
-            console.log(data)
-            const stories = data?.map((post: any) => (
-                {
-                    url: `https://instagram-api-softclub.tj/images/${post.stories.fileName}`,
-                    duration: 5000,
-                    header: {
-                        heading: post.userName,
-                        subheading: post.content,
-                        profileImage: post.userImage,
+            const stories = data?.map((post: any) => {
+                return post.stories.map((story: any) => {
+                    return {
+                        url: `https://instagram-api.softclub.tj/images/${story.fileName}`,
+                        duration: 3500,
+                        header: {
+                            heading: `https://instagram-api.softclub.tj/images/${story.userName}`,
+                            subheading: `https://instagram-api.softclub.tj/images/${story.content}`,
+                            profileImage: `https://instagram-api.softclub.tj/images/${story.userImage}`,
+                        }
                     }
-                }
-            ))
+                })
+
+            }
+
+            )
             console.log(stories)
-     
+
             setStories(stories)
             setLogoStory(data)
         } catch (error) {
@@ -57,36 +63,53 @@ const Stories = () => {
                         <div className="xjbqb8w x1ypdohk xw7yly9 xktsk01 x1yztbdb x1d52u69 x10l6tqk x13vifvy x17qophe"><a className="x1i10hfl xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xt0psk2 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r xexx8yu x4uap5 x18d9i69 xkhd6sd x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz _a6hd" href="/" role="link"><i data-visualcompletion="css-img" aria-label="Instagram" className="inline-block w-[103px] h-[29px] bg-no-repeat" role="img" style={{ backgroundImage: "url('https://static.cdninstagram.com/rsrc.php/v4/yf/r/vI_SRjDNEcR.png')" }}></i></a></div>
                         <svg aria-label="Закрыть" className="x1lliihq x1n2onr6 x9bdzbf " fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24" onClick={() => setStoriesModal(false)}><title>Закрыть</title><polyline fill="none" points="20.643 3.357 12 12 3.353 20.647" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" x1="20.649" x2="3.354" y1="20.649" y2="3.354"></line></svg>
                     </div>
-                    <Carousel
+                    {/* <Carousel
                         opts={{
                             align: "start",
                             infinite: true,
                         }}
                         className="w-full max-w-sm m-[140px_auto] "
-                    >
-                        <CarouselContent className="relative">
+                    > */}
+                    {/* <CarouselContent className="relative">
                             {Array.from({ length: 5 }).map((_, index) => (
                                 <CarouselItem
                                     key={index}
                                     className="md:basis-1/2 lg:basis-1/3 relative flex justify-center"
-                                >
-                                    <div className="p-1 absolute inset-0 flex justify-center items-center">
-                                        <InstaStories
-                                            stories={stories}
-                                            width={432}
-                                            height={768}
-                                        />
-                                    </div>
-                                </CarouselItem>
-                            ))}
-                        </CarouselContent>
-                        <CarouselPrevious className="absolute top-1/2 left-0 transform -translate-y-1/2 z-10 bg-opacity-60 rounded-full p-2">
-                            <span className="text-white text-xl">‹</span>
-                        </CarouselPrevious>
-                        <CarouselNext className="absolute top-1/2 right-0 transform -translate-y-1/2 z-10 bg-opacity-60 rounded-full p-2">
-                            <span className="text-white text-xl">›</span>
-                        </CarouselNext>
-                    </Carousel>
+                                > */}
+                    <div className="p-1 absolute inset-0 flex justify-center items-center">
+                        <InstaStories
+                            stories={
+                                stories.map((e: any) => {
+                                    return <>
+                                        {
+                                            e.map((e: any) => {
+                                                console.log(e)
+                                                return <>
+                                                    {
+                                                        e.includes("mp4") ? <video className='w-full h-full ' muted={!soundStory} src={e.fileName}></video>
+                                                            :
+                                                            <img className='w-full h-full ' src={e.fileName} alt="" />
+                                                    }
+                                                </>
+                                            })
+                                }
+                                </>
+                            })
+                        }
+                            width={432}
+                            height={568}
+                        />
+                    </div>
+                    {/* </CarouselItem>
+                                ))}
+                            </CarouselContent>
+                            <CarouselPrevious className="absolute top-1/2 left-0 transform -translate-y-1/2 z-10 bg-opacity-60 rounded-full p-2">
+                                <span className="text-white text-xl">‹</span>
+                            </CarouselPrevious>
+                            <CarouselNext className="absolute top-1/2 right-0 transform -translate-y-1/2 z-10 bg-opacity-60 rounded-full p-2">
+                                <span className="text-white text-xl">›</span>
+                            </CarouselNext>
+                        </Carousel> */}
                 </div>)
             }
             <div className='flex items-center gap-[15px] m-[0px_40px] '>
