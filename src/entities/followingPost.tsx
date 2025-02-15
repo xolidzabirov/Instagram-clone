@@ -2,26 +2,16 @@
 
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useEffect, useRef, useState } from 'react'
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
-} from "@/shared/ui/carousel"
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from "@/shared/ui/alert-dialog"
+// import {
+//     Carousel,
+//     CarouselContent,
+//     CarouselItem,
+//     CarouselNext,
+//     CarouselPrevious,
+// } from "@/shared/ui/carousel"
 import Like from './like'
 import Favorite from './favorite'
+import Post from './post/post'
 
 
 const FollowingPost = () => {
@@ -33,6 +23,16 @@ const FollowingPost = () => {
     let [settingsModal, setSettingModal] = useState<boolean>(false)
     let [sound, setSound] = useState<boolean>(false)
     let [playingVideoId, setPlayingVideoId] = useState<string | null>(null)
+    const [data, setData] = useState<any>([]);
+    const [modal, setModal] = useState(false);
+    const [like, setLike] = useState(false);
+    const [post, setPost] = useState<any>([]);
+    const [users, setUsers] = useState<any>()
+    const [likeCount, setLikeCount] = useState<number>(0);
+    const [commentValue, setCommentValue] = useState<string>("");
+    const [comments, setComments] = useState<any>([]);
+    const [index, setIndex] = useState<number>(0);
+    const [shareModal, setShareModal] = useState<boolean>(false)
 
 
 
@@ -182,14 +182,7 @@ const FollowingPost = () => {
                             <div className="">
                                 <div className="flex ">
                                     <Like postLikeCount={e.postLikeCount} postLike={e.postLike} postId={e.postId} />
-                                    <div className="x1i10hfl x972fbf xcfux6l x1qhh985 xm0m39n x9f619 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz x6s0dn4 xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x1ypdohk x78zum5 xl56j7k x1y1aw1k x1sxyh0 xwib8y2 xurb0ha xcdnw81" role="button" tabindex="0"><div className="x6s0dn4 x78zum5 xdt5ytf xl56j7k">
-                                        <svg aria-label="Комментировать" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
-                                            <title>Комментировать</title>
-                                            <path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
-                                            </path>
-                                        </svg>
-                                    </div>
-                                    </div>
+                                    <Post post={post} setPost={setPost} data={followingPosts} setData={setFollowingPosts} users={users} setUsers={setUsers} sound={sound} setSound={setSound} commentValue={commentValue} setCommentValue={setCommentValue} comments={comments} setComments={setComments} index={index} setIndex={setIndex} modal={modal} setModal={setModal} like={like} setLike={setLike} shareModal={shareModal} setShareModal={setShareModal} likeCount={likeCount} setLikeCount={setLikeCount} />
                                     <div className="x1i10hfl x1qjc9v5 xjbqb8w xjqpnuy xa49m3k xqeqjp1 x2hbi6w x13fuv20 xu3j5b3 x1q0q8m5 x26u7qi x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli x1n2onr6 x16tdsg8 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1o1ewxj x3x9cwd x1e5q0jg x13rtm0m x3nfvp2 x1q0g3np x87ps6o x1lku1pv x1a2a7pz x1mywscw x1y1aw1k x1sxyh0 xwib8y2 xurb0ha relative left-[18px] " role="button" tabindex="0">
                                         <svg aria-label="Поделиться" className="x1lliihq x1n2onr6 xyb1xck" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                             <title>Поделиться</title>

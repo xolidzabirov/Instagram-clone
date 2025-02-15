@@ -11,7 +11,11 @@ const Favorite = ({ postFavorite, postId }: { postFavorite: boolean, postId: num
     // favorite function
     async function postFavoriteFunc() {
         try {
-            const response = await axiosRequest.post(`/Post/add-post-favorite?postId=${postId}`);
+            const response = await axiosRequest.post(`/Post/add-post-favorite`, 
+                {
+                    postId: postId
+                }
+            );
             console.log(response.data)
             setFavorite(!favorite)
         } catch (error) {
