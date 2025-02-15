@@ -1,7 +1,7 @@
 import { axiosRequest } from '@/shared/utils/axiosRequest';
 import React, { useState } from 'react'
 
-const Favorite = ({ postFavorite }: { postFavorite: boolean }) => {
+const Favorite = ({ postFavorite, postId }: { postFavorite: boolean, postId: number | string }) => {
 
     // states
     let [favorite, setFavorite] = useState<boolean>(postFavorite)
@@ -11,7 +11,8 @@ const Favorite = ({ postFavorite }: { postFavorite: boolean }) => {
     // favorite function
     async function postFavoriteFunc() {
         try {
-            await axiosRequest.post(`/Post/add-post-favorite`)
+            const response = await axiosRequest.post(`/Post/add-post-favorite?postId=${postId}`);
+            console.log(response.data)
             setFavorite(!favorite)
         } catch (error) {
             console.error(error);

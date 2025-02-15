@@ -52,7 +52,7 @@ const Drawer: React.FC<DrawerProps> = ({ isOpen, onClose }) => {
         borderTopRightRadius: "40px",
         borderBottomRightRadius: "40px",
         borderTop: "0px",
-        transition: 'left 0.3s ease-in-out',
+        transition: 'left 0.5s ease-in-out',
         zIndex: 1000,
       }}
     >

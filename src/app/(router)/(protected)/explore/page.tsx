@@ -122,8 +122,8 @@ export default function PageExplore() {
 
   return (
     <>
-      <div className="m-auto relative z-50">
-        <div className="w-[100%] xs:w-[1100px] grid xs:grid-cols-3 grid-cols-3 border-none p-2 m-auto gap-2 bg-gray-400">
+      <div className="relative z-50">
+        <div className="w-[100%] xs:w-[1000px] grid xs:grid-cols-3 grid-cols-3 border-none p-2 m-auto gap-2 bg-gray-400">
           {data.map((e: any, i: number) => {
             return (<div
               className="cursor-pointer border-none rounded-md" onClick={() => {
@@ -194,30 +194,26 @@ export default function PageExplore() {
                   setLikeCount(data[index].postLikeCount);
                   setComments(data[index].comments);
                 }
-              }} className="absolute xs:top-80 xs:right-36 top-[250px] right-[10px] p-2 rounded-full bg-white text-black" >
+              }} className="absolute xs:top-80 xs:right-32 top-[250px] right-[10px] p-2 rounded-full bg-white text-black" >
               <ArrowRight className="xs:h-5 xs:w-5 w-3 h-3" />
             </button>
 
-            <div className="bg-white rounded-lg shadow-lg relative w-[60vh] xs:w-[160vh] h-[85vh] xs:h-[95vh] block xs:flex items-start">
+            <div className="bg-white rounded-lg shadow-lg relative w-[60vh] xs:w-[160vh] h-[85vh] xs:h-[90vh] block xs:flex items-start">
               {data[index].images.length == 1 ? (
-                <div className=" h-[85vh] xs:h-[95vh] text-center w-[100%] xs:w-[50%] bg-black flex items-center overflow-hidden justify-center">
+                <div className=" h-[85vh] xs:h-[90vh] text-center w-[100%] xs:w-[50%] bg-black flex items-center overflow-hidden justify-center">
                   {getMediaType(data[index].images[0]) === "video" && (
                     <div>
-                      <video
-                        ref={videoRef}
-                        muted={!sound}
-                        loop
-                        onClick={togglePlayPause}
+                      <video ref={videoRef} muted={!sound}loop onClick={togglePlayPause}
                         autoPlay
-                        className="h-[95vh] w-[100%]"
+                        className="h-[90vh] w-[100%]"
                         src={`${url}/images/${data[index].images[0]}`}
                       ></video>
                       {sound ? (
                         <svg
                           onClick={() => setSound(false)}
                           aria-label="Аудио воспроизводится"
-                          className="x1lliihq x1n2onr6 x9bdzbf absolute left-[490px] top-[590px] cursor-pointer"
-                          fill="currentColor"
+                          className="x1lliihq x1n2onr6 x9bdzbf absolute left-[480px] top-[550px] cursor-pointer"
+                          fill="white"
                           height="12"
                           role="img"
                           viewBox="0 0 24 24"
@@ -230,8 +226,8 @@ export default function PageExplore() {
                         <svg
                           onClick={() => setSound(true)}
                           aria-label="Звук выключен"
-                          className="x1lliihq x1n2onr6 x9bdzbf absolute left-[490px] top-[590px] cursor-pointer"
-                          fill="currentColor"
+                          className="x1lliihq x1n2onr6 x9bdzbf absolute left-[480px] top-[550px] cursor-pointer"
+                          fill="white"
                           height="12"
                           role="img"
                           viewBox="0 0 48 48"
@@ -255,12 +251,12 @@ export default function PageExplore() {
                   )}
                 </div>
               ) : (
-                <Carousel className="h-[95vh] text-center w-[50%] bg-black overflow-hidden">
+                <Carousel className="h-[90vh] text-center w-[50%] bg-black overflow-hidden">
                   <CarouselPrevious />
                   <CarouselContent>
                     {data[index].images.map((e: any) => {
                       return (
-                        <CarouselItem className="h-[95vh] text-center w-[50%] bg-black flex items-center justify-center">
+                        <CarouselItem className="h-[90vh] text-center w-[50%] bg-black flex items-center justify-center">
                           {getMediaType(data[index].images[0]) === "video" && (
                             <div>
                               <video
@@ -269,7 +265,7 @@ export default function PageExplore() {
                                 loop
                                 onClick={togglePlayPause}
                                 autoPlay
-                                className="h-[95vh] w-[100%]"
+                                className="h-[90vh] w-[100%]"
                                 src={`${url}/images/${post.images[0]}`}
                               ></video>
                               {sound ? (
@@ -359,7 +355,7 @@ export default function PageExplore() {
                   </button>
                 </div>
                 <hr className="mt-[5px] border-gray-400" />
-                <div className="mt-[5px] h-[62vh] overflow-y-auto">
+                <div className="mt-[5px] h-[58vh] overflow-y-auto">
                   {comments.map((e: any) => {
                     return (
                       <div className="flex gap-2 items-center mt-[15px]">

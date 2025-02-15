@@ -52,7 +52,6 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
       console.error();
     }
   }
-
   async function addFavorites() {
     try {
       await axios.post(
@@ -164,25 +163,25 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
         <div className="absolute top-[510px] left-3 flex gap-[10px] items-center">
           <div>
             <img
-              className="w-[40px] h-[40px] rounded-sm"
+              className="w-[40px] h-[40px] rounded-full"
               src={`https://instagram-api.softclub.tj/images/${elem.userImage}`}
               alt=""
             />
           </div>
           <div>
-            <h1>{elem.userName}</h1>
+            <h1 className="text-[grey]">{elem.userName}</h1>
           </div>
           <div>
             {follow ? (
               <button
                 onClick={deleteFollow}
-                className="p-[5px] border-2 text-[white] border-white rounded-xl"
+                className="p-[5px] border-2 text-[grey] border-[grey] rounded-xl"
               >
                 Follow
               </button>
             ) : (
               <button
-                className="p-[5px] border-2 text-[white] border-white rounded-xl"
+                className="p-[5px] border-2 text-[grey] border-[grey] rounded-xl"
                 onClick={addFollow}
               >
                 Following

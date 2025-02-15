@@ -9,6 +9,17 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/shared/ui/carousel"
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/shared/ui/alert-dialog"
 import Like from './like'
 import Favorite from './favorite'
 
@@ -160,7 +171,7 @@ const FollowingPost = () => {
                                 </div>
                             </div>
                             <div className="">
-                                <Favorite />
+                                <Favorite postFavorite={e.postFavorite} postId={e.postId} />
                             </div>
                         </div>
                         <p className='w-[470px] h-[2px] bg-gray-300 mt-[60px] m-[35px_0px] '></p>
