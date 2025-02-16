@@ -159,12 +159,12 @@ const LayoutForPosts = ({ children }: any) => {
                         </Dialog>
                         {profId == myId ? <button className="dark:bg-[#575757] bg-[lightgrey] md:p-[4px_15px] p-[1px_8px]  rounded-lg"><Link href={'/settings'}>Редактировать профиль</Link></button> :
                             <div>
-                                {!followed ? <button onClick={addFollowing} className="bg-[#007bfc] p-[4px_18px] rounded-lg">Подписаться</button> :
+                                {!followed ? <button onClick={addFollowing} className="bg-[#007bfc] text-white p-[4px_18px] rounded-lg">Подписаться</button> :
                                     <Dialog>
                                         <DialogTrigger asChild>
-                                            <button className="bg-[#575757] p-[4px_15px] rounded-lg">Подписки</button>
+                                            <button className="dark:bg-[#575757] bg-[lightgrey] p-[4px_15px] rounded-lg">Подписки</button>
                                         </DialogTrigger>
-                                        <DialogContent className="sm:max-w-[425px] bg-[#2f2f2f]">
+                                        <DialogContent className="sm:max-w-[425px] bg-[white] dark:bg-[#2f2f2f]">
                                             <DialogTitle></DialogTitle>
                                             <img className="w-[60px] h-[60px] m-auto rounded-[150px]" src={`https://instagram-api.softclub.tj/images/${user.image}`} alt="" />
                                             <h1 className="text-center font-medium">{user.userName}</h1>
@@ -183,7 +183,7 @@ const LayoutForPosts = ({ children }: any) => {
                             </div>
                         }
                         <button className="dark:bg-[#575757] bg-[lightgrey] md:p-[4px_15px] p-[1px_8px] rounded-lg"><Link href={`${profId == myId ? '/archive' : `/chats`}`}>{profId == myId ? 'Посмотреть архив' : 'Отправить сообщение'}</Link></button>
-                        {profId != myId && <div onClick={() => ShowUsers()} className=" text-white hover:cursor-pointer bg-[#575757] p-[6px_9px] rounded-lg">
+                        {profId != myId && <div onClick={() => ShowUsers()} className=" dark:text-white hover:cursor-pointer dark:bg-[#575757] bg-[lightgrey] text-black p-[6px_9px] rounded-lg">
                             {show ? <UserRoundPlus size={18} color="#ffffff" strokeWidth={2.60} absoluteStrokeWidth /> : <UserRoundPlus size={18} />}
                         </div>}
                         <Dialog>
@@ -233,7 +233,7 @@ const LayoutForPosts = ({ children }: any) => {
                                             <div className="flex items-center gap-[10px]">
                                                 <img className='w-[55px] h-[55px] rounded-[150px] border-2' src={`https://instagram-api.softclub.tj/images/${item.userShortInfo.userPhoto}`} alt="alo" />
                                                 <div className="leading-[20px]">
-                                                    <p className="font-medium text-[17px]">{item.userShortInfo.userName}</p>
+                                                    <p className="font-medium text-[17px]"><Link href={`/${item.userShortInfo.userId}`}>{item.userShortInfo.userName}</Link></p>
                                                     <p className="text-[#a1a1a1] font-[400]">{item.userShortInfo.fullname}</p>
                                                 </div>
                                             </div>
@@ -261,7 +261,7 @@ const LayoutForPosts = ({ children }: any) => {
                                             <div className="flex items-center gap-[10px]">
                                                 <img className='w-[55px] h-[55px] rounded-[150px] border-2' src={`https://instagram-api.softclub.tj/images/${item.userShortInfo.userPhoto}`} alt="alo" />
                                                 <div className="leading-[20px]">
-                                                    <p className="font-medium text-[17px]">{item.userShortInfo.userName}</p>
+                                                    <p className="font-medium text-[17px]"><Link href={`/${item.userShortInfo.userId}`}>{item.userShortInfo.userName}</Link></p>
                                                     <p className="text-[#a1a1a1] font-[400]">{item.userShortInfo.fullname}</p>
                                                 </div>
                                             </div>
