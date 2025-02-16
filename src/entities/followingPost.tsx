@@ -116,10 +116,10 @@ const FollowingPost = () => {
         getFollowingPosts()
     }, [])
     return (
-        <div className='w-[430px] m-auto mt-[20px] '>
+        <div className='w-[430px] m-auto mt-[10px] '>
             {
                 followingPosts.map((e: any) => {
-                    return <div key={e.userId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[40px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
+                    return <div key={e.userId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[80px] mt-[25px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
                         <div className="flex items-center justify-between w-[470px] ">
                             <div className="flex items-center justify-center gap-[10px] mb-[10px] ">
                                 <img
@@ -133,6 +133,11 @@ const FollowingPost = () => {
                                     <p>{e.userName}</p>
                                     <p>{e.content}</p>
                                 </div>
+                                <p>
+                                    {
+                                        
+                                    }
+                                </p>
                             </div>
                             <svg onClick={() => setSettingModal(true)} aria-label="Дополнительно" className="x1lliihq x1n2onr6 x5n08af font-bold text-[20px] " fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                 <title>Дополнительно</title>
@@ -234,7 +239,7 @@ const FollowingPost = () => {
                                 <Favorite postFavorite={e.postFavorite} postId={e.postId} />
                             </div>
                         </div>
-                        <p className='w-[470px] h-[2px] bg-gray-300 mt-[60px] m-[35px_0px] '></p>
+                        <p className='w-[470px] h-[2px] bg-gray-300 mt-[60px] m-[55px_0px] '></p>
                     </div>
                 })
             }
