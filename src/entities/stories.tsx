@@ -1,25 +1,23 @@
-"use client";
 import { axiosRequest } from '@/shared/utils/axiosRequest';
 import React, { useEffect, useState } from 'react';
 import InstaStories from 'react-insta-stories';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/shared/ui/carousel";
 
 const Stories = () => {
-  const api = "Story/get-stories"; // API URL
+  const api = "Story/get-stories"; // URL для получения данных
 
-  // State variables
+  // Состояния
   const [stories, setStories] = useState([]);
   const [logoStory, setLogoStory] = useState([]);
   const [storiesModal, setStoriesModal] = useState<boolean>(false);
   const [soundStory, setSoundStory] = useState<boolean>(false);
 
-  // Function to check if the URL is a video
+  // Функция для проверки, является ли URL видео
   const isVideo = (url: string) => {
     const videoExtensions = ['.mp4', '.webm', '.avi', '.mov', '.mkv'];
     return videoExtensions.some(ext => url.endsWith(ext));
   };
 
-  // Function to fetch stories from the API
+  // Функция для загрузки историй с API
   async function getStories() {
     try {
       const { data } = await axiosRequest.get(api);
@@ -31,29 +29,28 @@ const Stories = () => {
             heading: post.userName,
             subheading: post.userName,
             profileImage: post.userImage ? `https://instagram-api.softclub.tj/images/${post.userImage}` : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQAD2Q7OKP_mz-6KzPdn7TnnQL1ouMs13Bhw&s",
-            ago: story.createAt
           }
         }));
-      }).flat(); // Flatten array
+      }).flat(); // Флэттеним массив
       setStories(flattenedStories);
-      setLogoStory(data); // Set the logo story data
+      setLogoStory(data); // Сохраняем данные для логотипов
     } catch (error) {
       console.error(error);
     }
   }
 
   useEffect(() => {
-    getStories(); // Fetch stories on mount
+    getStories(); // Загружаем истории при монтировании
   }, []);
 
-  // Close the modal on clicking the close button
+  // Закрытие модала
   const handleCloseModal = () => {
-    setStoriesModal(false); // Close modal
+    setStoriesModal(false); // Закрытие модала
   };
 
   return (
     <>
-      {/* Modal for Stories */}
+      {/* Модал для историй */}
       {storiesModal && (
         <div className='bg-slate-950 bg-cover bg-center text-white w-[100%] h-[100%] fixed z-[100] left-0 top-0'>
           <div className="flex items-center justify-between w-[98%] m-[15px_auto] ">
@@ -67,7 +64,7 @@ const Stories = () => {
               fill="currentColor" 
               height="24" 
               width="24" 
-              onClick={handleCloseModal} // Corrected to close modal
+              onClick={handleCloseModal} 
               className="cursor-pointer"
             >
               <polyline fill="none" points="20.643 3.357 12 12 3.353 20.647" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3"></polyline>
@@ -87,7 +84,7 @@ const Stories = () => {
                   </video>
                 ) : (
                   <img key={url} src={url} alt="story" className="w-full h-full" />
-                )
+                ),
               }))}
               width={432}
               height={568}
@@ -101,30 +98,22 @@ const Stories = () => {
         </div>
       )}
 
-      {/* Preview Carousel */}
+      {/* Превью историй */}
       <div className='flex items-center gap-[15px] m-[0px_40px]'>
         {logoStory.length === 0 ? (
           <p>Loading LogoStory...</p>
         ) : (
-          <Carousel opts={{ align: "start" }} className="w-full max-w-sm">
-            <CarouselContent>
-              {logoStory.map((e: any) => (
-                <CarouselItem key={e.userId} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1 items-c ">
-                    <img
-                      onClick={() => setStoriesModal(true)}
-                      className="min-w-[65px] max-w-[65px] min-h-[65px] max-h-[65px] rounded-[50%] m-auto"
-                      src={e.userImage ? `https://instagram-api.softclub.tj/images/${e.userImage}` : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQAD2Q7OKP_mz-6KzPdn7TnnQL1ouMs13Bhw&s"}
-                      alt={e.userName}
-                    />
-                    <p className="text-center">{e.userName}</p>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
+          logoStory.map((e: any) => (
+            <div key={e.userId} className="p-1 items-c">
+              <img
+                onClick={() => setStoriesModal(true)}
+                className="min-w-[65px] max-w-[65px] min-h-[65px] max-h-[65px] rounded-[50%] m-auto"
+                src={e.userImage ? `https://instagram-api.softclub.tj/images/${e.userImage}` : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQAD2Q7OKP_mz-6KzPdn7TnnQL1ouMs13Bhw&s"}
+                alt={e.userName}
+              />
+              <p className="text-center">{e.userName}</p>
+            </div>
+          ))
         )}
       </div>
     </>
@@ -132,6 +121,7 @@ const Stories = () => {
 };
 
 export default Stories;
+
 
 
 
