@@ -128,9 +128,7 @@ const Reel = ({ elem, videoRef,toggleMute,globalMute }) => {
           onClick={togglePlayPause}
         />
         <button
-          onClick={toggleMute}
-          className="hover:cursor-pointer bg-[#808080a0] p-[10px] rounded-[150px] absolute right-[20px] z-[2] top-[20px]"
-        >
+          onClick={toggleMute} className="hover:cursor-pointer bg-[#808080a0] p-[10px] rounded-[150px] absolute right-[20px] z-[2] top-[20px]">
           <svg
             aria-label={globalMute ? "Аудио выключено" : "Аудио включено"}
             className="text-white"
