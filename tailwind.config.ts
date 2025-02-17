@@ -11,6 +11,8 @@ export default {
   theme: {
   	extend: {
   		screens: {
+			s: '173px',
+			l: '250px',
   			xs: '400px',
   			sm: '640px',
   			md: '768px',

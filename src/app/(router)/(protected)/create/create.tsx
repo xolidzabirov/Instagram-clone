@@ -8,7 +8,7 @@ import Link from "next/link"
 import { useRef, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 
-export default function Create() {
+export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpen:any}) {
 
   const dispatch = useDispatch()
 
@@ -213,11 +213,11 @@ export default function Create() {
 
 
     <Popover open={modalDrop}>
-      <PopoverTrigger className="flex items-center w-[230px] h-[45px] hover:bg-gray-100 rounded-[4px] hover:transition-all" asChild>
+      <PopoverTrigger onClick={() => setIsOpen(false)} className="flex items-center w-[230px] h-[45px] hover:bg-gray-100 rounded-[4px] hover:transition-all" asChild>
         <Link href='/'>
-          <div className="flex items-center w-[95%] ml-[8%] gap-[25px]" >
+          <div style={isOpen ? {marginLeft:"9%"}:{}} className="flex items-center w-[95%] ml-[8%] gap-[25px]" >
             <SquarePlus />
-            <span className="text-lg">Create</span>
+            {isOpen ? ""  : <span className="text-lg">Create</span>}
           </div>
         </Link>
       </PopoverTrigger>
