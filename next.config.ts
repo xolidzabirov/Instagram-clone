@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    domains: ['https', 'instagram-api.softclub.tj'], // Укажите домены, с которых будут загружаться изображения
+  },
 };
 
 export default nextConfig;
