@@ -108,7 +108,7 @@ const Stories = () => {
               <img
                 onClick={() => setStoriesModal(true)}
                 className="min-w-[65px] max-w-[65px] min-h-[65px] max-h-[65px] rounded-[50%] m-auto"
-                src={e.userImage ? `https://instagram-api.softclub.tj/images/${e.userImage}` : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQAD2Q7OKP_mz-6KzPdn7TnnQL1ouMs13Bhw&s"}
+                src={e.userImage ? `https://instagram-api.softclub.tj/images/${e.userImage}` : "https://as1.ftcdn.net/v2/jpg/03/46/83/96/1000_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg"}
                 alt={e.userName}
               />
               <p className="text-center">{e.userName}</p>
