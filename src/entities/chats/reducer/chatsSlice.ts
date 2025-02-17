@@ -5,10 +5,14 @@ export const chatsSlice=createSlice({
     name:"chats",
     initialState:{
         data:[],
-        loading:false
+        loading:false,
+        idUser:null
     },
     reducers:{
-
+     getId:(state,action)=>
+     {
+      state.idUser=action.payload
+     }
     },
     extraReducers:(builder)=>{
         builder.addCase(getChats.pending, (state)=>{
@@ -21,6 +25,8 @@ export const chatsSlice=createSlice({
         builder.addCase(getChats.rejected, (state)=>{
             state.loading=false
         })
+
     }
 })
+export const {getId}=chatsSlice.actions
 export default chatsSlice.reducer

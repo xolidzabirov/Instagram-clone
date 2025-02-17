@@ -1,3 +1,4 @@
+'use client'
 import { axiosRequest } from "@/shared/utils/axiosRequest";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 

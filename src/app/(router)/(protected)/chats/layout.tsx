@@ -1,12 +1,12 @@
-'use client';
+'use client'
 
 import { AppDispatch } from "@/app/store/store";
 import { getChats } from "@/entities/chats/api/chats";
-// import { getToken } from "@/shared/utils/token";
+import { getId } from "@/entities/chats/reducer/chatsSlice";
+import { getToken } from "@/shared/utils/token";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-// import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -16,10 +16,17 @@ export default function LayoutChats({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
-  // const { data } = useSelector((store) => store.chats)
-  // const { loading } = useSelector((store) => store.chats)
+ 
   const dispatch=useDispatch<AppDispatch>()
+  
+  function goto(id,idUser)
+  {
+    dispatch(getId(idUser))
+    router.push(`/chats/${id}`)
+  }
+
+  const { data } = useSelector((store) => store.chats)
+  const { loading } = useSelector((store) => store.chats)
   const router = useRouter()
 
   // console.log(getToken())
@@ -28,16 +35,18 @@ export default function LayoutChats({
   useEffect(() => {
     dispatch(getChats())
   }, []);
+  
+    // console.log(data);
+    
 
 
   return (
     <>
-      <div className="bg-white w-[79vw] flex   items-center   shadow ">
+      <div className="bg-white w-[79vw] flex   shadow ">
         <div className="border-r-[2px] border-r-gray-300">
           <div className="bg-white w-[22vw] flex justify-between items-center  p-2">
-
             <div className="flex   gap-4 items-center">
-              {/* <h1 className="font-bold text-[20px]">{getToken().name}</h1> */}
+              <h1 className="font-bold text-[20px]">{getToken().name}</h1>
               <h1>▼</h1>
             </div>
             <span>
@@ -50,7 +59,7 @@ export default function LayoutChats({
           </div>
           <div  className="max-h-[80vh] overflow-y-auto">
             {data.map((el:any) => {
-              return <div key={el.id} onClick={() => router.push(`/chats/${el.chatId}`)} className="flex mb-1 mt-1 items-center gap-4 p-2  " >
+              return <div key={el.chatId} onClick={() => goto(el.chatId,el.receiveUserId)} className="flex mb-1 mt-1 items-center gap-4 p-2  " >
                 
                 <Image
                   src={`https://instagram-api.softclub.tj/images/${el.receiveUserImage}`}
@@ -69,10 +78,10 @@ export default function LayoutChats({
         </div>
 
 
-        <div className="bg-gray-200 p-2">
-          {children}
         {loading && <h1>Loading...</h1>}
-        </div>
+        {/* <div className="bg-gray-200 p-2">
+        </div> */}
+          {children}
       </div>
     </>
   );
