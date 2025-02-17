@@ -182,7 +182,7 @@ export default function Registration() {
         <p className="text-[gray] text-[16px] text-center mt-[10px] ml-[10px]">
           Установите приложение.
         </p>
-        <div className="flex items-center justify-center ">
+        <div className="flex items-center justify-center m-auto ml-[180px] ">
           <img
             className="w-[180px] "
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZOccccMbWtz_Syj7xcH2PoG4ObAZiCQv-cw&s"
@@ -193,6 +193,7 @@ export default function Registration() {
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZOccccMbWtz_Syj7xcH2PoG4ObAZiCQv-cw&s"
             alt=""
           />
+          <img className="w-[180px]" src="../components/Снимок экрана 2025-02-16 095312.png" alt="" />
         </div>
       </div>
     </>
