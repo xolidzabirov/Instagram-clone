@@ -192,7 +192,7 @@ export function AppSidebar() {
                           >
                             <Link href="/chats">
                               <div
-                                onClick={toggleDrawer}
+                                
                                 className="flex items-center w-[95%] ml-[5%] gap-[25px]"
                               >
                                 <MessageCircleMore />
