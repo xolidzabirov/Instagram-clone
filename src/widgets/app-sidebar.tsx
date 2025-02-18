@@ -24,6 +24,9 @@ import Drawer from "@/app/(router)/(protected)/search/search"
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { SwitchingAccounts, TellAboutProblem } from "./modals"
+import { useRouter } from "next/router";
+import path from "path";
+import { usePathname } from "next/navigation";
 
 
 
@@ -37,7 +40,18 @@ export function AppSidebar() {
   const toggleDrawer = () => {
     setDrawerOpen(!isDrawerOpen);
   };
+  
+  const[chats,setChats]=useState(false)
+   
+  const toggleDrawerChats = () => {
+    setChats(true);
+    setDrawerOpen(false)
+  };
 
+  let pathname=usePathname()
+  console.log(pathname);
+  
+ 
   const dispatch = useDispatch()
 
   const [settingsModal, setSettingsModal] = useState(false)
@@ -48,7 +62,7 @@ export function AppSidebar() {
 
   return (
     <div>
-      {isDrawerOpen == false ? <Sidebar className="no-scrollbar">
+      {isDrawerOpen == false  ? <Sidebar className="no-scrollbar">
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>
@@ -86,7 +100,7 @@ export function AppSidebar() {
                     </SidebarMenu>
 
                     <Drawer isOpen={isDrawerOpen} onClose={toggleDrawer} />
-
+                    
                     <SidebarMenu>
                       <SidebarMenuItem className="w-[100%] h-[50px]">
                         <SidebarMenuButton className="h-[50px] w-[95%]" asChild>
@@ -115,7 +129,7 @@ export function AppSidebar() {
                       <SidebarMenuItem className="w-[100%] h-[50px]">
                         <SidebarMenuButton className="h-[50px] w-[95%]" asChild>
                           <Link href='/chats'>
-                            <div className="flex items-center w-[95%] ml-[5%] gap-[25px]" >
+                            <div onClick={toggleDrawer} className="flex items-center w-[95%] ml-[5%] gap-[25px]" >
                               <MessageCircleMore />
                               <span className="text-lg">Massage</span>
                             </div>
@@ -228,7 +242,11 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
-                <Drawer isOpen={isDrawerOpen} onClose={toggleDrawer} />
+                {
+                  pathname!='/chats' ?
+                  <Drawer isOpen={isDrawerOpen} onClose={toggleDrawer} />
+                  :null
+                }
                 <SidebarMenu style={{ marginLeft: "11px" }} onClick={() => (setDrawerOpen(false))}>
                   <SidebarMenuItem className="w-[90%] h-[50px]">
                     <SidebarMenuButton className="h-[50px] w-[95%]" asChild>
