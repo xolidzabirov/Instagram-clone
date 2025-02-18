@@ -39,7 +39,7 @@ export default function LayoutChats({
   return (
     <>
       <div className="flex max-h-screen">
-        <div className="w-[350px] border-r border-gray-300 h-screen ">
+        <div className="w-[350px] border-r border-gray-300 h-screen  ">
           {data.map((e) => {
             cnt++;
             if (cnt == 1) {
