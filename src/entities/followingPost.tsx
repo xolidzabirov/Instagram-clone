@@ -1,3 +1,5 @@
+'use client'
+
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useEffect, useRef, useState } from 'react'
 import {
@@ -8,26 +10,54 @@ import {
     CarouselPrevious,
 } from "@/shared/ui/carousel"
 import Like from './like'
+import Favorite from './favorite'
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 
 const FollowingPost = () => {
     // url api
     let api = "https://instagram-api.softclub.tj/Post/get-posts"
 
+
     // states
     let [followingPosts, setFollowingPosts] = useState([])
-    let [settingsModal, setSettingModal] = useState(false)
+    let [settingsModal, setSettingModal] = useState<boolean>(false)
+    let [sound, setSound] = useState<boolean>(false)
+    let [playingVideoId, setPlayingVideoId] = useState<string | null>(null)
+    const [users, setUsers] = useState<any>([]);
+    const [modal, setModal] = useState(false);
+    const [like, setLike] = useState(false);
+    const [post, setPost] = useState<any>([]);
+    const [likeCount, setLikeCount] = useState<number>(0);
+    const [commentValue, setCommentValue] = useState<string>("");
+    const [comments, setComments] = useState<any>([]);
+    const [index, setIndex] = useState<number>(0);
+    const [shareModal, setShareModal] = useState<boolean>(false);
+
+
 
     // pause
     const videoRef = useRef<any>(null)
-    const togglePlayPause = () => {
-        if (videoRef.current) {
-            if (videoRef.current.paused) {
-                videoRef.current.play();
+    const togglePlayPause = (postId: string) => {
+        const video = videoRef.current;
+        if (video) {
+            if (video.paused) {
+                video.play();
+                setPlayingVideoId(postId);
+                console.log(postId);
             } else {
-                videoRef.current.pause();
+                video.pause();
+                setPlayingVideoId(postId);
             }
         }
+    };
+
+    const getMediaType = (file: string) => {
+        if (!file) return "unknown";
+        const ext = file.split(".").pop()?.toLowerCase() || "";
+        if (["mp4", "webm", "ogg"].includes(ext)) return "video";
+        if (["jpg", "jpeg", "png", "webp", "svg"].includes(ext)) return "image";
+        return "unknown";
     };
 
     // get posts
@@ -41,14 +71,55 @@ const FollowingPost = () => {
         }
     }
 
+    async function likeFunc() {
+        try {
+            await axiosRequest.post(`${api}/Post/like-post?postId=${post.postId}`);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+
+    function likeCountFunc() {
+        if (like) {
+            setLike(false);
+            setLikeCount(likeCount - 1);
+        } else {
+            setLikeCount(likeCount + 1);
+            setLike(true);
+        }
+    }
+
+
+    async function addCommentFunc() {
+        let newComment = {
+            comment: commentValue,
+            postId: post.postId,
+        };
+        try {
+            await axiosRequest.post(`${api}/Post/add-comment`, newComment);
+        } catch (error) {
+            console.error(error);
+        }
+        setComments([
+            ...comments,
+            {
+                userImage: post.userImage,
+                userName: post.userName,
+                comment: commentValue,
+            },
+        ]);
+        setCommentValue("");
+    }
+
     useEffect(() => {
         getFollowingPosts()
     }, [])
     return (
-        <div className='w-[430px] m-auto '>
+        <div className='w-[430px] m-auto mt-[20px] '>
             {
                 followingPosts.map((e: any) => {
-                    return <div key={e.userId} className='w-[500px] h-[550px] mb-[40px] mt-[90px] relative right-[50px] p-[10px_20px] '>
+                    return <div key={e.userId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[40px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
                         <div className="flex items-center justify-between w-[470px] ">
                             <div className="flex items-center justify-center gap-[10px] mb-[10px] ">
                                 <img
@@ -74,8 +145,43 @@ const FollowingPost = () => {
                                     <CarouselItem key={index}> */}
                         <div className="p-1">
                             {
-                                e.images[0].includes("mp4") ? <div className="bg-black w-[470px] h-[400px] relative left-[] rounded-[5px] ">
-                                    <video className='w-full h-full ' onClick={togglePlayPause} ref={videoRef} loop src={`https://instagram-api.softclub.tj/images/${e.images[0]}`}></video>
+                                getMediaType(e.images[0]) ? <div className="bg-black w-[470px] h-[400px] relative left-[] rounded-[5px] ">
+                                    <video className='w-full h-full ' onClick={() => togglePlayPause(e.postId)} ref={videoRef}
+                                        // muted={!sound}
+                                        loop src={`https://instagram-api.softclub.tj/images/${e.images[0]}`}></video>
+                                    {sound ? (
+                                        <svg
+                                            onClick={() => setSound(false)}
+                                            aria-label="Аудио воспроизводится"
+                                            className="x1lliihq x1n2onr6 x9bdzbf cursor-pointer"
+                                            fill="white"
+                                            height="12"
+                                            role="img"
+                                            viewBox="0 0 24 24"
+                                            width="12"
+                                        >
+                                            <title>Аудио воспроизводится</title>
+                                            <path d="M16.636 7.028a1.5 1.5 0 1 0-2.395 1.807 5.365 5.365 0 0 1 1.103 3.17 5.378 5.378 0 0 1-1.105 3.176 1.5 1.5 0 1 0 2.395 1.806 8.396 8.396 0 0 0 1.71-4.981 8.39 8.39 0 0 0-1.708-4.978Zm3.73-2.332A1.5 1.5 0 1 0 18.04 6.59 8.823 8.823 0 0 1 20 12.007a8.798 8.798 0 0 1-1.96 5.415 1.5 1.5 0 0 0 2.326 1.894 11.672 11.672 0 0 0 2.635-7.31 11.682 11.682 0 0 0-2.635-7.31Zm-8.963-3.613a1.001 1.001 0 0 0-1.082.187L5.265 6H2a1 1 0 0 0-1 1v10.003a1 1 0 0 0 1 1h3.265l5.01 4.682.02.021a1 1 0 0 0 1.704-.814L12.005 2a1 1 0 0 0-.602-.917Z"></path>
+                                        </svg>
+                                    ) : (
+                                        <svg
+                                            onClick={() => setSound(true)}
+                                            aria-label="Звук выключен"
+                                            className="x1lliihq x1n2onr6 x9bdzbf cursor-pointer"
+                                            fill="white"
+                                            height="12"
+                                            role="img"
+                                            viewBox="0 0 48 48"
+                                            width="12"
+                                        >
+                                            <title>Звук выключен</title>
+                                            <path
+                                                clip-rule="evenodd"
+                                                d="M1.5 13.3c-.8 0-1.5.7-1.5 1.5v18.4c0 .8.7 1.5 1.5 1.5h8.7l12.9 12.9c.9.9 2.5.3 2.5-1v-9.8c0-.4-.2-.8-.4-1.1l-22-22c-.3-.3-.7-.4-1.1-.4h-.6zm46.8 31.4-5.5-5.5C44.9 36.6 48 31.4 48 24c0-11.4-7.2-17.4-7.2-17.4-.6-.6-1.6-.6-2.2 0L37.2 8c-.6.6-.6 1.6 0 2.2 0 0 5.7 5 5.7 13.8 0 5.4-2.1 9.3-3.8 11.6L35.5 32c1.1-1.7 2.3-4.4 2.3-8 0-6.8-4.1-10.3-4.1-10.3-.6-.6-1.6-.6-2.2 0l-1.4 1.4c-.6.6-.6 1.6 0 2.2 0 0 2.6 2 2.6 6.7 0 1.8-.4 3.2-.9 4.3L25.5 22V1.4c0-1.3-1.6-1.9-2.5-1L13.5 10 3.3-.3c-.6-.6-1.5-.6-2.1 0L-.2 1.1c-.6.6-.6 1.5 0 2.1L4 7.6l26.8 26.8 13.9 13.9c.6.6 1.5.6 2.1 0l1.4-1.4c.7-.6.7-1.6.1-2.2z"
+                                                fill-rule="evenodd"
+                                            ></path>
+                                        </svg>
+                                    )}
                                 </div>
                                     :
                                     <div className="bg-black w-[470px] h-[400px] relative left-[] rounded-[5px] ">
@@ -89,11 +195,11 @@ const FollowingPost = () => {
                             <CarouselPrevious />
                             <CarouselNext />x
                         </Carousel> */}
-                        <div className="flex items-center justify-between mt-[30px] w-[470px] ">
+                        <div className="flex justify-between mt-[30px] w-[470px] ">
                             <div className="">
-                                <div className="flex  gap-[12px] ">
-                                    <Like postId={e.postId} like={e.postLike} counter={e.postLikeCount} />
-                                    <div className="x1i10hfl x972fbf xcfux6l x1qhh985 xm0m39n x9f619 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz x6s0dn4 xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x1ypdohk x78zum5 xl56j7k x1y1aw1k x1sxyh0 xwib8y2 xurb0ha xcdnw81" role="button" tabindex="0"><div className="x6s0dn4 x78zum5 xdt5ytf xl56j7k">
+                                <div className="flex ">
+                                    <Like postLikeCount={e.postLikeCount} postLike={e.postLike} postId={e.postId} />
+                                    <div onClick={() => setModal(true)} className="x1i10hfl x972fbf xcfux6l x1qhh985 xm0m39n x9f619 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz x6s0dn4 xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x1ypdohk x78zum5 xl56j7k x1y1aw1k x1sxyh0 xwib8y2 xurb0ha xcdnw81" role="button" tabindex="0"><div className="x6s0dn4 x78zum5 xdt5ytf xl56j7k">
                                         <svg aria-label="Комментировать" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                             <title>Комментировать</title>
                                             <path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
@@ -101,7 +207,17 @@ const FollowingPost = () => {
                                         </svg>
                                     </div>
                                     </div>
-                                    <div className="x1i10hfl x1qjc9v5 xjbqb8w xjqpnuy xa49m3k xqeqjp1 x2hbi6w x13fuv20 xu3j5b3 x1q0q8m5 x26u7qi x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli x1n2onr6 x16tdsg8 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1o1ewxj x3x9cwd x1e5q0jg x13rtm0m x3nfvp2 x1q0g3np x87ps6o x1lku1pv x1a2a7pz x1mywscw x1y1aw1k x1sxyh0 xwib8y2 xurb0ha" role="button" tabindex="0">
+                                    {
+                                        modal && (
+                                            <div className="fixed z-[10] inset-5 bg-gray-100 bg-opacity-500 flex justify-center items-center w-[760px] h-[430px] m-[80px_auto] rounded-[5px] ">
+                                                <button
+                                                    onClick={() => setModal(false)}
+                                                    className="absolute block top-0 right-4 text-2xl font-semibold"> &times;
+                                                </button>
+                                            </div>
+                                        )
+                                    }
+                                    <div className="x1i10hfl x1qjc9v5 xjbqb8w xjqpnuy xa49m3k xqeqjp1 x2hbi6w x13fuv20 xu3j5b3 x1q0q8m5 x26u7qi x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli x1n2onr6 x16tdsg8 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1o1ewxj x3x9cwd x1e5q0jg x13rtm0m x3nfvp2 x1q0g3np x87ps6o x1lku1pv x1a2a7pz x1mywscw x1y1aw1k x1sxyh0 xwib8y2 xurb0ha relative left-[18px] " role="button" tabindex="0">
                                         <svg aria-label="Поделиться" className="x1lliihq x1n2onr6 xyb1xck" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                             <title>Поделиться</title>
                                             <line fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" x1="22" x2="9.218" y1="3" y2="10.083">
@@ -113,14 +229,9 @@ const FollowingPost = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <p className='mt-[5 px] '>{`${e.postLikeCount} likes`}</p>
                             </div>
                             <div className="">
-                                <svg aria-label="Сохранить" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
-                                    <title>Сохранить</title>
-                                    <polygon fill="none" points="20 21 12 13.44 4 21 4 3 20 3 20 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                                    </polygon>
-                                </svg>
+                                <Favorite postFavorite={e.postFavorite} postId={e.postId} />
                             </div>
                         </div>
                         <p className='w-[470px] h-[2px] bg-gray-300 mt-[60px] m-[35px_0px] '></p>

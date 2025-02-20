@@ -1,6 +1,16 @@
-'use client'
+"use client";
 
-import { AlignJustify, CircleUserRound, Clapperboard, Compass, Heart, Home, MessageCircleMore, Moon, Search, SquarePlus, Sun } from "lucide-react"
+import {
+  AlignJustify,
+  CircleUserRound,
+  Clapperboard,
+  Compass,
+  Heart,
+  Home,
+  MessageCircleMore,
+  Search,
+  SquarePlus,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -23,6 +33,7 @@ import { useTheme } from "next-themes"
 import { SwitchingAccounts, TellAboutProblem } from "./modals"
 import SettingsModal from "./settingsModal"
 import NotificationModal from "./notificationModal"
+import { usePathname } from "next/navigation";
 
 
 export function AppSidebar() {
@@ -35,6 +46,23 @@ export function AppSidebar() {
   const [settingsModal,setSettingsModal] = useState(false)
   const [tellAboutProblem,setTellAboutProblem] = useState(false)
   const [switchingAccounts,setSwitchingAccounts] = useState(false)
+
+  const { modalDrop, createModal } = useSelector((store:any) => store.create);
+
+  const [isDrawerOpen, setDrawerOpen] = useState(false);
+  const toggleDrawer = () => {
+    setDrawerOpen(!isDrawerOpen);
+  };
+
+  const [chats, setChats] = useState(false);
+
+  const toggleDrawerChats = () => {
+    setChats(true);
+    setDrawerOpen(false);
+  };
+
+  let pathname = usePathname();
+  console.log(pathname);
 
   const [notificationModal,setNotificationModal] = useState(false)
 
@@ -57,12 +85,29 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
-              <SidebarMenu>
+              <SidebarMenu onClick={() => setDrawerOpen(true)}>
                 <SidebarMenuItem className="w-[100%] h-[50px]">
-                  <SidebarMenuButton className="h-[50px] w-[95%]" asChild>
-                    <Link href='/'>
+                  <SidebarMenuButton
+                    className="h-[50px] w-[95%]"
+                    asChild
+                  >
+                    <Link href="" onClick={toggleDrawer}>
                       <div className="flex items-center w-[95%] ml-[5%] gap-[25px]">
-                        <Search />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          className="lucide lucide-search"
+                        >
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.3-4.3" />
+                        </svg>
                         <span className="text-lg">Search</span>
                       </div>
                     </Link>
@@ -107,7 +152,7 @@ export function AppSidebar() {
               </SidebarMenu>
               <SidebarMenu>
                 <SidebarMenuItem className="w-[100%] h-[50px]">
-                  <SidebarMenuButton className="h-[50px] w-[95%]" asChild onClick={()=>setNotificationModal(true)}>
+                  <SidebarMenuButton className="h-[50px] w-[95%]" asChild onClick={()=>setNotificationModal(!notificationModal)}>
                     <Link href=''>
                       <div className="flex items-center w-[95%] ml-[5%] gap-[25px]" >
                         <Heart />
@@ -118,7 +163,7 @@ export function AppSidebar() {
                 </SidebarMenuItem>
               </SidebarMenu>
 
-            <Create isOpen={true} setIsOpen={true}/>
+            <Create isOpen={isDrawerOpen} setIsOpen={setDrawerOpen}/>
 
               <SidebarMenu>
                 <SidebarMenuItem className="w-[100%] h-[50px]">
@@ -185,7 +230,7 @@ export function AppSidebar() {
         switchingAccounts && <SwitchingAccounts set={setSwitchingAccounts}/>
       }
       {
-        notificationModal && <NotificationModal set={notificationModal}></NotificationModal>
+        notificationModal && <NotificationModal set={setNotificationModal}></NotificationModal>
       }
     </>
   )

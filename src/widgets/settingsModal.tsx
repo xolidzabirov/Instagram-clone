@@ -12,7 +12,7 @@ export default function SettingsModal({setSetMod, setSwtAcc, setTellAboProb}: {s
     const { theme, setTheme } = useTheme();
 
     return (
-        <div className="w-[265px] h-[417px] bg-white rounded-xl shadow-[0px_0px_20px_0px] shadow-[gray] fixed bottom-5 left-5 z-[10] dark:bg-[gray]">
+        <div className="w-[265px] h-[417px] bg-white rounded-xl shadow-[0px_0px_20px_0px] shadow-[gray] fixed bottom-5 left-5 z-[11] dark:bg-[gray]">
         <div className="p-[10px]">
           <Link href={'/settings'}>
             <button onClick={()=>setSetMod(false)} className="w-[245px] h-[50px] pl-[17px] rounded-xl flex items-center gap-[15px] hover:bg-[#80808030] dark:hover:bg-[#ffffff50]">
