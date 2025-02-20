@@ -3,7 +3,7 @@
 export default function PageDefaultChat() {
   return (
     <>
-      <div className="flex flex-col justify-center items-center w-[700px] m-auto">
+      <div className="flex flex-col justify-center items-center w-[390px] lg:w-[720px] m-auto">
         <svg
           aria-label=""
           className="x1lliihq x1n2onr6 x5n08af"
