@@ -11,16 +11,6 @@ import {
   PopoverTrigger,
 } from "../../../../shared/ui/popover";
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "../../../../shared/ui/sidebar";
 
 export default function LayoutChats({
   children,
