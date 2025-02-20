@@ -1,6 +1,69 @@
 "use client";
+import { getToken } from "@/shared/utils/token";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../../../../../shared/ui/dialog";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 export default function PageDefaultChat() {
+  let idUser = getToken().sid;
+  let token = localStorage.getItem("access_token");
+  let [search, setSearch] = useState("");
+  let [subscriptions, setsubscriptions] = useState([]);
+  let [searchUsers, setsearchUsers] = useState([]);
+  async function getSubscribers() {
+    try {
+      let { data } = await axios.get(
+        `https://instagram-api.softclub.tj/FollowingRelationShip/get-subscriptions?UserId=${idUser}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setsubscriptions(data.data);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  
+  useEffect(() => {
+    getSubscribers();
+    
+  }, []);
+  
+  useEffect(() => {
+    if (search.trim() !== "") {
+      getUsers(search);
+    }
+  }, [search]);
+
+  console.log(searchUsers);
+
+
+  async function getUsers(search:any) {
+    try {
+      let { data } = await axios.get(
+        `https://instagram-api.softclub.tj/User/get-users?UserName=${search}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setsearchUsers(data.data)
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+
   return (
     <>
       <div className="flex flex-col justify-center items-center w-[390px] lg:w-[720px] m-auto">
@@ -18,7 +81,65 @@ export default function PageDefaultChat() {
         </svg>
         <h1 className="text-[20px]">Your messages</h1>
         <p className="text-[grey]">Send a massege to start a chat .</p>
-        <div className="x1i10hfl xjqpnuy xa49m3k xqeqjp1 x2hbi6w x972fbf xcfux6l x1qhh985 xm0m39n xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli xexx8yu x18d9i69 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1q0g3np x1lku1pv x1a2a7pz x6s0dn4 xjyslct x1lq5wgf xgqcy7u x30kzoy x9jhf4c x1ejq31n xd10rxx x1sy0etr x17r0tee x9f619 x9bdzbf x1ypdohk x78zum5 x1f6kntn xwhw2v2 x10w6t97 xl56j7k x17ydfre x1swvt13 x1pi30zi x1n2onr6 x2b8uid xlyipyv x87ps6o x14atkfc xcdnw81 x1i0vuye x1tu34mt xzloghq mt-[5px] bg-[#6666ff] p-[5px] rounded-md text-[white]" role="button" >Send message</div>
+        <Dialog>
+          <DialogTrigger>
+            <div
+              className="x1i10hfl xjqpnuy xa49m3k xqeqjp1 x2hbi6w x972fbf xcfux6l x1qhh985 xm0m39n xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli xexx8yu x18d9i69 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1q0g3np x1lku1pv x1a2a7pz x6s0dn4 xjyslct x1lq5wgf xgqcy7u x30kzoy x9jhf4c x1ejq31n xd10rxx x1sy0etr x17r0tee x9f619 x9bdzbf x1ypdohk x78zum5 x1f6kntn xwhw2v2 x10w6t97 xl56j7k x17ydfre x1swvt13 x1pi30zi x1n2onr6 x2b8uid xlyipyv x87ps6o x14atkfc xcdnw81 x1i0vuye x1tu34mt xzloghq mt-[5px] bg-[#6666ff] p-[5px] rounded-md text-[white]"
+              role="button"
+            >
+              Send message
+            </div>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>New message</DialogTitle>
+              <DialogDescription>
+                <hr className="mt-[20px]" />
+                <div className="flex items-center gap-[10px]">
+                  <h1 className="text-[20px] mt-[5px] text-[black]">To :</h1>
+                  <input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    type="text"
+                    className="mt-[10px] w-[300px] h-[40px] border-none outline-none text-[18px]"
+                    placeholder="Search..."
+                  />
+                </div>
+                <hr className="mt-[10px]" />
+                <div className="overflow-y-scroll h-[400px]">
+                  {search && (
+                    <div>
+                      {searchUsers.map((e) => {
+                        return (
+                          <div className="w-[100%] flex gap-[10px] items-center justify-between mt-[40px]">
+                            <div className="flex gap-[10px]">
+                              <div>
+                                <img
+                                  src={`https://instagram-api.softclub.tj/images/${e.avatar}`}
+                                  alt={e.userName}
+                                  className="w-[50px] h-[50px] object-cover rounded-full"
+                                />
+                              </div>
+                              <div>
+                                <h1 className="text-[17px]">{e.userName}</h1>
+                                <h1>{e.fullName}</h1>
+                              </div>
+                            </div>
+                            <div></div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {subscriptions.map((e) => {
+                    return <div></div>;
+                  })}
+                </div>
+              </DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );

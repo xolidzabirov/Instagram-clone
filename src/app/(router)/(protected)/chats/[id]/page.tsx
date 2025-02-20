@@ -143,7 +143,7 @@ const GetChatByID = () => {
             Authorization: `Bearer ${token}`,
           },
         }
-      );
+      )
       getChatByID();
       setFile(null);
       setSendmessage("");
