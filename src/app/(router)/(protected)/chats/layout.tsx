@@ -158,18 +158,18 @@ export default function LayoutChats({
           <div className="w-full overflow-x-auto ">
             <div className="flex justify-start space-x-4 p-2">
               {data.map((e, index) => (
-                <div key={index} className="flex-shrink-0 text-center">
-                  <div>
-                    <Image
-                      src={`https://instagram-api.softclub.tj/images/${e.receiveUserImage}`}
-                      alt="Тасвир"
-                      width={80}
-                      height={80}
-                      className="w-[80px] h-[80px] rounded-full object-cover"
-                    />
-                  </div>
-                  <h1 className="mt-2 text-sm">{e.receiveUserName}</h1>
-                </div>
+               <div key={index} className="flex-shrink-0 text-center">
+               <div>
+                 <Image
+                   src={`https://instagram-api.softclub.tj/images/${profile.userName==e.sendUserName?(e.receiveUserImage):(e.sendUserImage)}`}
+                   alt="Тасвир"
+                   width={80}
+                   height={80}
+                   className="w-[80px] h-[80px] rounded-full object-cover"
+                 />
+               </div>
+               <h1 className="mt-2 text-sm">{profile.userName==e.sendUserName?(e.receiveUserName):(e.sendUserName)}</h1>
+             </div>
               ))}
             </div>
           </div>
@@ -184,14 +184,14 @@ export default function LayoutChats({
                 {data.map((e) => {
                   return (
                     <Link href={`/chats/${e.chatId}`}>
-                      <div
-                        onClick={() => goto(e.receiveUserId)}
+                       <div
+                        onClick={() => goToLOcalStorige(profile.userName==e.sendUserName?(e.receiveUserId):(e))}
                         className="flex gap-[10px] items-center mt-[10px] justify-between  cursor-pointer"
                       >
                         <div className="flex items-center gap-[10px]">
                           <div>
                             <Image
-                              src={`https://instagram-api.softclub.tj/images/${e.receiveUserImage}`}
+                            src={`https://instagram-api.softclub.tj/images/${profile.userName==e.sendUserName?(e.receiveUserImage):(e.sendUserImage)}`}
                               alt="Тасвир"
                               width={70}
                               height={70}
@@ -199,9 +199,9 @@ export default function LayoutChats({
                             />
                           </div>
                           <div>
-                            <h1 className="font-[600]">{e.receiveUserName}</h1>
+                            <h1 className="font-[600]"> <h1 className="mt-2 text-sm">{profile.userName==e.sendUserName?(e.receiveUserName):(e.sendUserName)}</h1></h1>
                             <h1 className="mt-[2px]">
-                              {e.receiveUserName} sent an attechment
+                            {profile.userName==e.sendUserName?(e.receiveUserName):(e.sendUserName)} sent an attechment
                             </h1>
                           </div>
                         </div>
@@ -347,14 +347,14 @@ export default function LayoutChats({
                 <div key={index} className="flex-shrink-0 text-center">
                   <div>
                     <Image
-                      src={`https://instagram-api.softclub.tj/images/${e.receiveUserImage}`}
+                      src={`https://instagram-api.softclub.tj/images/${profile.userName==e.sendUserName?(e.receiveUserImage):(e.sendUserImage)}`}
                       alt="Тасвир"
                       width={80}
                       height={80}
                       className="w-[80px] h-[80px] rounded-full object-cover"
                     />
                   </div>
-                  <h1 className="mt-2 text-sm">{e.receiveUserName}</h1>
+                  <h1 className="mt-2 text-sm">{profile.userName==e.sendUserName?(e.receiveUserName):(e.sendUserName)}</h1>
                 </div>
               ))}
             </div>
@@ -371,13 +371,13 @@ export default function LayoutChats({
                   return (
                     <Link href={`/chats/${e.chatId}`}>
                       <div
-                        onClick={() => goToLOcalStorige(e.receiveUserId)}
+                        onClick={() => goToLOcalStorige(profile.userName==e.sendUserName?(e.receiveUserId):(e))}
                         className="flex gap-[10px] items-center mt-[10px] justify-between  cursor-pointer"
                       >
                         <div className="flex items-center gap-[10px]">
                           <div>
                             <Image
-                              src={`https://instagram-api.softclub.tj/images/${e.receiveUserImage}`}
+                            src={`https://instagram-api.softclub.tj/images/${profile.userName==e.sendUserName?(e.receiveUserImage):(e.sendUserImage)}`}
                               alt="Тасвир"
                               width={70}
                               height={70}
@@ -385,9 +385,9 @@ export default function LayoutChats({
                             />
                           </div>
                           <div>
-                            <h1 className="font-[600]">{e.receiveUserName}</h1>
+                            <h1 className="font-[600]"> <h1 className="mt-2 text-sm">{profile.userName==e.sendUserName?(e.receiveUserName):(e.sendUserName)}</h1></h1>
                             <h1 className="mt-[2px]">
-                              {e.receiveUserName} sent an attechment
+                            {profile.userName==e.sendUserName?(e.receiveUserName):(e.sendUserName)} sent an attechment
                             </h1>
                           </div>
                         </div>
