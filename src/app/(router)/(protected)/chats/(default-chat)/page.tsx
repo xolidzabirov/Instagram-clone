@@ -63,6 +63,38 @@ export default function PageDefaultChat() {
     }
   }
 
+  async function createChats(id:any) {
+    try {
+      await axios.post(`https://instagram-api.softclub.tj/Chat/create-chat?receiverUserId=${id}`,{},{
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      getChats()
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async function getChats() {
+    try {
+       await axios.get(
+        `https://instagram-api.softclub.tj/Chat/get-chats`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      )
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    getChats()
+  }, []);
+
 
   return (
     <>
@@ -111,7 +143,7 @@ export default function PageDefaultChat() {
                     <div>
                       {searchUsers.map((e) => {
                         return (
-                          <div className="w-[100%] flex gap-[10px] items-center justify-between mt-[40px]">
+                          <div onClick={()=>createChats(e.id)} className="w-[100%] flex gap-[10px] items-center justify-between mt-[40px] cursor-pointer">
                             <div className="flex gap-[10px]">
                               <div>
                                 <img
