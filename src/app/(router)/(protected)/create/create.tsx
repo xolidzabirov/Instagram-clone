@@ -213,13 +213,11 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
 
 
     <Popover open={modalDrop}>
-      <PopoverTrigger onClick={() => setIsOpen(false)} className="flex items-center w-[230px] h-[45px] hover:bg-gray-100 rounded-[4px] hover:transition-all" asChild>
-        <Link href='/'>
-          <div style={isOpen ? {marginLeft:"9%"}:{}} className="flex items-center w-[95%] ml-[8%] gap-[25px]" >
-            <SquarePlus />
-            {isOpen ? ""  : <span className="text-lg">Create</span>}
-          </div>
-        </Link>
+      <PopoverTrigger onClick={() => setIsOpen(false)} className="flex items-center w-[230px] h-[45px] hover:bg-[#80808030] rounded-md hover:transition-all cursor-pointer" asChild>
+        <div className="flex items-center w-[95%] gap-[25px] pl-[18px]">
+          <SquarePlus />
+          {isOpen ? <span className="text-lg">Create</span> : ''}
+        </div>
       </PopoverTrigger>
       <PopoverContent className="w-[280px] z-10 bg-white rounded-sm border shadow-lg ml-[50px] h-[110px]">
         <div onClick={() => { dispatch(setCreateModal(true)), dispatch(setDropModal(false)) }} className="flex justify-evenly pt-[15px] pb-[13px] items-center hover:bg-gray-100">
