@@ -2,16 +2,31 @@
 
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useEffect, useRef, useState } from 'react'
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
-} from "@/shared/ui/carousel"
+import { Picker } from 'emoji-mart';
+// import 'emoji-mart/css/emoji-mart.css';
+// import {
+//     Carousel,
+//     CarouselContent,
+//     CarouselItem,
+//     CarouselNext,
+//     CarouselPrevious,
+// } from "@/shared/ui/carousel"
 import Like from './like'
 import Favorite from './favorite'
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuGroup,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuPortal,
+    DropdownMenuSeparator,
+    DropdownMenuShortcut,
+    DropdownMenuSub,
+    DropdownMenuSubContent,
+    DropdownMenuSubTrigger,
+    DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu"
 
 
 const FollowingPost = () => {
@@ -35,6 +50,7 @@ const FollowingPost = () => {
     let [like, setLike] = useState<boolean>(false)
     let [likeCount, setLikeCount] = useState<number>(0)
     let [shareModal, setShareModal] = useState<boolean>(false)
+    let [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
 
 
@@ -74,33 +90,12 @@ const FollowingPost = () => {
         }
     }
 
-    // get 
-    async function get() {
-        try {
-            let { data } = await axiosRequest.get(`/Post/get-posts?PageSize=78`);
-            setData(data.data);
-        } catch (error) {
-            console.error("Error request" + error);
-        }
-    }
 
-    // getUsers
-    async function getUsers() {
-        try {
-            let { data } = await axiosRequest.get(
-                `${url}/User/get-users?PageSize=10`
-            );
-            setUsers(data.data);
-        } catch (error) {
-            console.error(error);
-        }
-    }
-
-
-    // useEffect
-    useEffect(() => {
-            getUsers()
-    }, [])
+    // emoji
+    const handleEmojiSelect = (emoji: any) => {
+        setCommentValue(commentValue + emoji.native);
+        setShowEmojiPicker(false)
+    };
 
 
     // ago published
@@ -128,7 +123,7 @@ const FollowingPost = () => {
         <div className='w-[430px] m-auto mt-[10px] '>
             {
                 followingPosts.map((e: any, index: any) => {
-                    return <div key={e.userId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[80px] mt-[25px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
+                    return <div key={e.userId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[120px] mt-[25px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
                         <div className="flex items-center justify-between w-[470px] ">
                             <div className="flex items-center justify-center gap-[10px] mb-[10px] ">
                                 <img
@@ -148,6 +143,7 @@ const FollowingPost = () => {
                                             }
                                         </p>
                                         <p className='font-semibold text-[20px] text-gray-500 relative bottom-[5px] '>.</p>
+                                        <p className='font-semibold text-[14px] text-blue-500 '>Follow</p>
                                     </div>
                                     <p className='text-[12px] relative bottom-[5px] '>Original audio</p>
                                 </div>
@@ -285,10 +281,10 @@ const FollowingPost = () => {
                                                         }
                                                         {
                                                             getMediaType(followingPosts[index].images[0]) === "image" && (
-                                                                    <div className="w-[400px] h-[430px] ">
-                                                                        <img className='w-full h-full ' src={`${url}/images/${followingPosts[index].images[0]}`} alt="Image Home" />
-                                                                    </div>
-                                                                )
+                                                                <div className="w-[400px] h-[430px] ">
+                                                                    <img className='w-full h-full ' src={`${url}/images/${followingPosts[index].images[0]}`} alt="Image Home" />
+                                                                </div>
+                                                            )
                                                         }
                                                     </div>
                                                     <div className="">
@@ -318,7 +314,25 @@ const FollowingPost = () => {
                                 <Favorite postFavorite={e.postFavorite} postId={e.postId} />
                             </div>
                         </div>
-                        <p className='w-[470px] h-[2px] bg-gray-300 mt-[60px] m-[55px_0px] '></p>
+                        <p onClick={() => { setModal(true) }} className='text-gray-400 text-[16px] font-semibold '>View all comments ({e.commentCount})</p>
+                        <form action="">
+                            <div className="w-[470px] h-[50px] flex justify-between p-[5px]">
+                                <input className='outline-none p-[10px_0px] w-[400px] h-[35px] '
+                                    value={commentValue}
+                                    onChange={(e) => setCommentValue(e.target.value)}
+                                    placeholder='Add a comment...'
+                                    type="text"
+                                />
+                                <button type='submit' className='flex items-center gap-[5px] '><p className='text-blue-600 font-semibold '>{commentValue.length >= 1 ? "Send" : ""}</p>
+                                    <svg onClick={() => setShowEmojiPicker(!showEmojiPicker)} aria-label="Смайлик" className="x1lliihq x1n2onr6 x1roi4f4" fill="currentColor" height="13" role="img" viewBox="0 0 24 24" width="13">
+                                        <title>Смайлик</title>
+                                        <path d="M15.83 10.997a1.167 1.167 0 1 0 1.167 1.167 1.167 1.167 0 0 0-1.167-1.167Zm-6.5 1.167a1.167 1.167 0 1 0-1.166 1.167 1.167 1.167 0 0 0 1.166-1.167Zm5.163 3.24a3.406 3.406 0 0 1-4.982.007 1 1 0 1 0-1.557 1.256 5.397 5.397 0 0 0 8.09 0 1 1 0 0 0-1.55-1.263ZM12 .503a11.5 11.5 0 1 0 11.5 11.5A11.513 11.513 0 0 0 12 .503Zm0 21a9.5 9.5 0 1 1 9.5-9.5 9.51 9.51 0 0 1-9.5 9.5Z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                        <p className='w-[470px] h-[2px] bg-gray-300 m-[8px_0px] '></p>
                     </div >
                 })
             }
