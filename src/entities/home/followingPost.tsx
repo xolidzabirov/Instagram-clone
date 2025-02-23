@@ -1,33 +1,14 @@
 'use client'
 
 import { axiosRequest } from '@/shared/utils/axiosRequest'
-import React, { useEffect, useRef, useState } from 'react'
-import { Picker } from 'emoji-mart';
-// import 'emoji-mart/css/emoji-mart.css';
-// import {
-//     Carousel,
-//     CarouselContent,
-//     CarouselItem,
-//     CarouselNext,
-//     CarouselPrevious,
-// } from "@/shared/ui/carousel"
+import React, { useEffect, useId, useRef, useState } from 'react'
 import Like from './like'
 import Favorite from './favorite'
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuPortal,
-    DropdownMenuSeparator,
-    DropdownMenuShortcut,
-    DropdownMenuSub,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
-    DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu"
+import Comment from './comment'
 
+interface ITodo {
+
+}
 
 const FollowingPost = () => {
     // url api
@@ -36,7 +17,7 @@ const FollowingPost = () => {
 
 
     // states
-    let [followingPosts, setFollowingPosts] = useState([])
+    let [followingPosts, setFollowingPosts] = useState<ITodo[]>([])
     let [data, setData] = useState<any>([]);
     let [users, setUsers] = useState<any>([]);
     let [settingsModal, setSettingModal] = useState<boolean>(false)
@@ -45,18 +26,14 @@ const FollowingPost = () => {
     let [playingVideoId, setPlayingVideoId] = useState<string | null>(null)
     let [modal, setModal] = useState<boolean>(false);
     let [index, setIndex] = useState<number>(0)
-    let [commentValue, setCommentValue] = useState<string>("");
     let [comments, setComments] = useState<any>([]);
     let [like, setLike] = useState<boolean>(false)
     let [likeCount, setLikeCount] = useState<number>(0)
     let [shareModal, setShareModal] = useState<boolean>(false)
-    let [showEmojiPicker, setShowEmojiPicker] = useState(false);
-
-
+    let [followingUserState, setFollowingUserState] = useState<boolean>(false)
 
     // pause
     const videoRef = useRef<any>(null)
-    console.log(videoRef)
     const togglePlayPause = (postId: string) => {
         const video = videoRef.current;
         if (video) {
@@ -83,19 +60,22 @@ const FollowingPost = () => {
     async function getFollowingPosts() {
         try {
             let { data } = await axiosRequest.get(api)
-            console.log(data.data)
             setFollowingPosts(data.data)
+            console.log(data.data);
         } catch (error) {
             console.error(error);
         }
     }
 
 
-    // emoji
-    const handleEmojiSelect = (emoji: any) => {
-        setCommentValue(commentValue + emoji.native);
-        setShowEmojiPicker(false)
-    };
+    // followingUser
+    async function followingUser(userId: any) {
+        try {
+            await axiosRequest.post(`add-following-relation-ship?followingUserId=${userId}`)
+        } catch (error) {
+            console.error(error);
+        }
+    }
 
 
     // ago published
@@ -123,7 +103,7 @@ const FollowingPost = () => {
         <div className='w-[430px] m-auto mt-[10px] '>
             {
                 followingPosts.map((e: any, index: any) => {
-                    return <div key={e.userId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[120px] mt-[25px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
+                    return <div key={e.postId} className='2xl:w-[500px] 2xl:h-[550px] md:w-[600px] lg:h-[550px] mb-[120px] mt-[25px] relative md:left-[10px] sm:left-[30px] xs:left-0 p-[10px_20px] '>
                         <div className="flex items-center justify-between w-[470px] ">
                             <div className="flex items-center justify-center gap-[10px] mb-[10px] ">
                                 <img
@@ -143,7 +123,10 @@ const FollowingPost = () => {
                                             }
                                         </p>
                                         <p className='font-semibold text-[20px] text-gray-500 relative bottom-[5px] '>.</p>
-                                        <p className='font-semibold text-[14px] text-blue-500 '>Follow</p>
+                                        <p onClick={() => {
+                                            followingUser(e.userId),
+                                                setFollowingUserState(!followingUserState)
+                                        }} className='font-semibold text-[14px] text-blue-500 cursor-pointer '>{followingUserState ? "Unfollow" : "Follow"}</p>
                                     </div>
                                     <p className='text-[12px] relative bottom-[5px] '>Original audio</p>
                                 </div>
@@ -154,9 +137,9 @@ const FollowingPost = () => {
                             </svg>
                         </div>
                         {/* <Carousel className="w-full max-w-xs">
-                            <CarouselContent>
-                                {Array.from({ length: e.images.length }).map((_, index) => (
-                                    <CarouselItem key={index}> */}
+                                <CarouselContent>
+                                    {Array.from({ length: e.images.length }).map((_, index) => (
+                                        <CarouselItem key={index}> */}
                         <div className="p-1">
                             {
                                 e.images[0].endsWith(`${"mp4"}`) ? <div className="bg-black w-[470px] h-[400px] relative left-[] rounded-[5px] ">
@@ -188,11 +171,11 @@ const FollowingPost = () => {
                             }
                         </div>
                         {/* </CarouselItem>
-                                ))}
-                            </CarouselContent>
-                            <CarouselPrevious />
-                            <CarouselNext />x
-                        </Carousel> */}
+                                    ))}
+                                </CarouselContent>
+                                <CarouselPrevious />
+                                <CarouselNext />x
+                            </Carousel> */}
                         <div className="flex justify-between mt-[30px] w-[470px] ">
                             <div className="">
                                 <div className="flex ">
@@ -314,24 +297,7 @@ const FollowingPost = () => {
                                 <Favorite postFavorite={e.postFavorite} postId={e.postId} />
                             </div>
                         </div>
-                        <p onClick={() => { setModal(true) }} className='text-gray-400 text-[16px] font-semibold '>View all comments ({e.commentCount})</p>
-                        <form action="">
-                            <div className="w-[470px] h-[50px] flex justify-between p-[5px]">
-                                <input className='outline-none p-[10px_0px] w-[400px] h-[35px] '
-                                    value={commentValue}
-                                    onChange={(e) => setCommentValue(e.target.value)}
-                                    placeholder='Add a comment...'
-                                    type="text"
-                                />
-                                <button type='submit' className='flex items-center gap-[5px] '><p className='text-blue-600 font-semibold '>{commentValue.length >= 1 ? "Send" : ""}</p>
-                                    <svg onClick={() => setShowEmojiPicker(!showEmojiPicker)} aria-label="Смайлик" className="x1lliihq x1n2onr6 x1roi4f4" fill="currentColor" height="13" role="img" viewBox="0 0 24 24" width="13">
-                                        <title>Смайлик</title>
-                                        <path d="M15.83 10.997a1.167 1.167 0 1 0 1.167 1.167 1.167 1.167 0 0 0-1.167-1.167Zm-6.5 1.167a1.167 1.167 0 1 0-1.166 1.167 1.167 1.167 0 0 0 1.166-1.167Zm5.163 3.24a3.406 3.406 0 0 1-4.982.007 1 1 0 1 0-1.557 1.256 5.397 5.397 0 0 0 8.09 0 1 1 0 0 0-1.55-1.263ZM12 .503a11.5 11.5 0 1 0 11.5 11.5A11.513 11.513 0 0 0 12 .503Zm0 21a9.5 9.5 0 1 1 9.5-9.5 9.51 9.51 0 0 1-9.5 9.5Z">
-                                        </path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </form>
+                        <Comment commentCount={e.commentCount} postId={e.postId} setModal={setModal} />
                         <p className='w-[470px] h-[2px] bg-gray-300 m-[8px_0px] '></p>
                     </div >
                 })
