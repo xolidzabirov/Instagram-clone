@@ -27,7 +27,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { getToken } from "@/shared/utils/token";
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
 import Link from "next/link"
-import Create from "@/app/(router)/(protected)/create/create"
+import Create from "@/app/(routing)/(protected)/create/create"
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { SwitchingAccounts, TellAboutProblem } from "./modals"

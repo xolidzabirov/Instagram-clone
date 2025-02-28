@@ -536,13 +536,13 @@ const Comment: React.FC<CommentProps> = ({ setModal, postId, commentCount }) => 
 
     return (
         <div>
-            <p onClick={() => setModal(true)} className="text-gray-400 text-[16px] font-semibold cursor-pointer">
+            <p onClick={() => setModal(true)} className="text-gray-400 text-[16px] cursor-pointer">
                 View all comments ({commentCounter})
             </p>
 
-            <form onSubmit={postComment} className="flex items-center gap-2 w-[470px] h-[50px] p-2">
+            <form onSubmit={postComment} className="flex items-center justify-between gap-2 w-[470px] h-[50px] ">
                 <input
-                    className="outline-none w-[400px] h-[35px] p-2"
+                    className="outline-none w-[400px] h-[35px] "
                     value={commentValue}
                     onChange={(e) => setCommentValue(e.target.value)}
                     placeholder="Add a comment..."
