@@ -1,6 +1,6 @@
 'use client'
 
-import { AlignJustify, CircleUserRound, Clapperboard, Compass, Heart, Home, MessageCircleMore, SquarePlus } from "lucide-react"
+import { AlignJustify, CircleUserRound, Clapperboard, Compass, Heart, Home, MessageCircleMore, Moon, SquarePlus, Sun } from "lucide-react"
 
 import {
   Sidebar,
@@ -26,12 +26,11 @@ import { useTheme } from "next-themes"
 import { SwitchingAccounts, TellAboutProblem } from "./modals"
 
 
-
 export function AppSidebar() {
 
+  // const { modalDrop, createModal } = useSelector((store) => store.create)
+  const myId = getToken()?.sid;
   const { modalDrop, createModal } = useSelector((store) => store.create)
-
-  const myId = getToken().sid;
 
   const [isDrawerOpen, setDrawerOpen] = useState(false);
   const toggleDrawer = () => {
@@ -392,7 +391,7 @@ export function AppSidebar() {
       {
         switchingAccounts && <SwitchingAccounts set={setSwitchingAccounts} />
       }
-    </div>
+    </div >
 
   )
 }

@@ -83,6 +83,7 @@ export default function Create({ isOpen, setIsOpen }: { isOpen: boolean, setIsOp
 
     {createModal && <>
       {cntModal === 1 && (
+
         <div style={{ backgroundColor: "rgba(0, 0, 0, 0.575)" }} className="fixed m-0 h-[100vh] z-40 top-0 items-center w-[100vw]">
           <svg onClick={() => dispatch(setCreateModal(false))} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           <div className="modal bg-white m-auto mt-[100px] h-[75vh] w-[680px] rounded-xl">
@@ -113,12 +114,12 @@ export default function Create({ isOpen, setIsOpen }: { isOpen: boolean, setIsOp
       )}
       {cntModal === 2 && (
         <div style={{ backgroundColor: "rgba(0, 0, 0, 0.575)" }} className="fixed h-[100vh] z-40 top-0 items-center w-[100%]">
-          <svg onClick={() => dispatch(setCreateModal(false))} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          <svg onClick={() => dispatch(setCreateModal(false))} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           <div className="bg-white m-auto mt-[100px] h-[75vh] w-[680px] rounded-xl">
             <div className="modal flex items-center w-[100%] h-[40px] justify-between border-gray-300 border-b-[1px]">
               <svg onClick={() => setBackModal(true)} aria-label="Назад" color="black" className=" ml-[20px] x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
-                <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="2.909" x2="22.001" y1="12.004" y2="12.004"></line>
-                <polyline fill="none" points="9.276 4.726 2.001 12.004 9.276 19.274" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+                <line fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="2.909" x2="22.001" y1="12.004" y2="12.004"></line>
+                <polyline fill="none" points="9.276 4.726 2.001 12.004 9.276 19.274" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></polyline>
               </svg>
               <h2 className="text-center pt-[10px] text-lg   pb-[10px] font-bold">Обрезать</h2>
               <button className="mr-[20px] text-blue-600" onClick={() => setCntModal(3)}>Далее</button>
@@ -138,12 +139,12 @@ export default function Create({ isOpen, setIsOpen }: { isOpen: boolean, setIsOp
       )}
       {cntModal === 3 && (
         <div style={{ backgroundColor: "rgba(0, 0, 0, 0.575)" }} className="fixed h-[100vh] top-0 z-40 items-center w-[100%]">
-          <svg onClick={() => { dispatch(setCreateModal(false)), setCntModal(1) }} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          <svg onClick={() => { dispatch(setCreateModal(false)), setCntModal(1) }} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           <div className="bg-white m-auto mt-[100px] h-[75vh] w-[1000px] rounded-xl">
             <div className="flex modal items-center w-[100%] justify-between border-gray-300 border-b-[1px]">
               <svg onClick={() => setCntModal(2)} aria-label="Назад" color="black" className=" ml-[20px] x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
-                <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="2.909" x2="22.001" y1="12.004" y2="12.004"></line>
-                <polyline fill="none" points="9.276 4.726 2.001 12.004 9.276 19.274" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+                <line fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="2.909" x2="22.001" y1="12.004" y2="12.004"></line>
+                <polyline fill="none" points="9.276 4.726 2.001 12.004 9.276 19.274" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></polyline>
               </svg>
               <h2 className="text-center pt-[10px] text-lg ml-[40px]  pb-[10px] font-bold">Создание публикации</h2>
               <button onClick={() => {

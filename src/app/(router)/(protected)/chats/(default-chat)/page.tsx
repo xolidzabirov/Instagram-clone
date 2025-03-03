@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 export default function PageDefaultChat() {
-  let idUser = getToken().sid;
+  let idUser = getToken()?.sid;
   let token = localStorage.getItem("access_token");
   let [search, setSearch] = useState("");
   let [subscriptions, setsubscriptions] = useState([]);
