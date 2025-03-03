@@ -1,14 +1,15 @@
 'use client'
 
-import { addPost, setCreateModal, setDropModal } from "@/entities/create/reducers/creatSlice"
+import { setCreateModal, setDropModal } from "@/entities/create/reducers/creatSlice"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/shared/ui/sidebar"
+import { axiosRequest } from "@/shared/utils/axiosRequest"
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
 import { SquarePlus, User } from "lucide-react"
 import Link from "next/link"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 
-export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpen:any}) {
+export default function Create({ isOpen, setIsOpen }: { isOpen: boolean, setIsOpen: any }) {
 
   const dispatch = useDispatch()
 
@@ -35,18 +36,31 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
     }
   };
 
+  // async function addPost({formData}:{formData: any}) {
+  //   try{  
+  //     await axiosRequest.post('/Post/add-post', formData);
+  //     return 
+  //   }catch(error){
+  //     console.log(error)
+  //   }
+  // }
+
   async function addMyPost() {
     const formData = new FormData;
 
     if (props.title && props.desc) {
-      formData.append('title', props.title);
-      formData.append('content', props.desc);
+      formData.append('Title', props.title);
+      formData.append('Content', props.desc);
       for (let i = 0; i < files.length; i++) {
-        formData.append("images", files[i]);
+        formData.append("Images", files[i]);
       }
-      console.log(formData.get("images"));
 
-      await addPost(formData);
+      try {
+        await axiosRequest.post('Post/add-post', formData)
+      } catch (error) {
+        console.log(error)
+      }
+
       setCntModal(1);
       setCreateModal(false);
       setProps({ title: "", desc: "" });
@@ -55,6 +69,7 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
       alert("Please fill all fields!");
     }
   }
+
 
   return <>
     {backModal && <div style={{ backgroundColor: "rgba(0, 0, 0, 0.575)" }} className="fixed h-[100vh] top-0 z-50 items-center w-[100%]">
@@ -68,8 +83,9 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
 
     {createModal && <>
       {cntModal === 1 && (
-        <div style={{ backgroundColor: "rgba(0, 0, 0, 0.575)" }} className="fixed h-[100vh] z-40 top-0 items-center w-[100%]">
-          <svg onClick={() => dispatch(setCreateModal(false))} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+
+        <div style={{ backgroundColor: "rgba(0, 0, 0, 0.575)" }} className="fixed m-0 h-[100vh] z-40 top-0 items-center w-[100vw]">
+          <svg onClick={() => dispatch(setCreateModal(false))} xmlns="http://www.w3.org/2000/svg" color="white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-x ml-[96%] mt-[20px]"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
           <div className="modal bg-white m-auto mt-[100px] h-[75vh] w-[680px] rounded-xl">
             <h2 className="text-center pt-[10px] text-lg border-b-[1px] border-gray-300 pb-[10px] font-bold">Создание публикации</h2>
             <div className="flex justify-center items-center">
@@ -131,7 +147,11 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
                 <polyline fill="none" points="9.276 4.726 2.001 12.004 9.276 19.274" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></polyline>
               </svg>
               <h2 className="text-center pt-[10px] text-lg ml-[40px]  pb-[10px] font-bold">Создание публикации</h2>
-              <button onClick={() => {addMyPost() , setCntModal(1) , dispatch(setCreateModal(false))}} className="mr-[20px] text-blue-600">Поделиться</button>
+              <button onClick={() => {
+                addMyPost(),
+                  setCntModal(1),
+                  dispatch(setCreateModal(false))
+              }} className="mr-[20px] text-blue-600">Поделиться</button>
             </div>
             <div className="flex h-[93%]">
               {img && img instanceof File && (
@@ -213,12 +233,20 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
 
 
     <Popover open={modalDrop}>
-      <PopoverTrigger onClick={() => setIsOpen(false)} className="flex items-center w-[230px] h-[45px] hover:bg-[#80808030] rounded-md hover:transition-all cursor-pointer" asChild>
+      <PopoverTrigger onClick={() => setIsOpen(false)} className="flex items-center w-[230px] h-[45px] hover:bg-gray-100 rounded-[4px] hover:transition-all" asChild>
+        <Link href='/'>
+          <div style={isOpen ? { marginLeft: "9%" } : {}} className="flex items-center w-[95%] ml-[8%] gap-[25px]" >
+            <SquarePlus />
+            {isOpen ? "" : <span className="text-lg">Create</span>}
+          </div>
+        </Link> 
+      </PopoverTrigger>
+      {/* <PopoverTrigger onClick={() => setIsOpen(false)} className="flex items-center w-[230px] h-[45px] hover:bg-[#80808030] rounded-md hover:transition-all cursor-pointer" asChild>
         <div className="flex items-center w-[95%] gap-[25px] pl-[18px]">
           <SquarePlus />
           {<span className="text-lg">Create</span>}
         </div>
-      </PopoverTrigger>
+      </PopoverTrigger> */}
       <PopoverContent className="w-[280px] z-10 bg-white rounded-sm border shadow-lg ml-[50px] h-[110px]">
         <div onClick={() => { dispatch(setCreateModal(true)), dispatch(setDropModal(false)) }} className="flex justify-evenly pt-[15px] pb-[13px] items-center hover:bg-gray-100 text-black">
           <p style={{ fontSize: "17px" }}>Публикация</p>
