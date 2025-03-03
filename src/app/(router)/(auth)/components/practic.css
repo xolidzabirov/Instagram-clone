@@ -1,0 +1,16 @@
+
+.slideshow-image {
+    width: 273px;
+    height: auto;
+    margin-left: 115px;
+    padding-top: 25px;
+    height: 600px;
+  }
+  .image-container{
+    width: 400px;
+    height: 670px; 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url("https://static.cdninstagram.com/images/instagram/xig/homepage/phones/home-phones-2x.png?__makehaste_cache_breaker=73SVAexZgBW");
+  }

@@ -1,8 +1,8 @@
 "use client"
 
-import FollowingPost from "@/entities/followingPost";
-import MyProfile from "@/entities/myProfile";
-import Stories from "@/entities/stories";
+import FollowingPost from "@/entities/home/followingPost";
+import MyProfile from "@/entities/home/myProfile";
+import Stories from "@/entities/home/stories";
 import ButtonFollow from "@/shared/ui/buttonFollow";
 import { useState } from "react";
 
@@ -42,11 +42,11 @@ export default function PageHome() {
 
   return <>
     <div className="flex justify-between w-[1000px] m-[0px_35px] ">
-      <div className="relative lg:left-[90px] sm:left-[0px] w-[500px] ">
+      <div className="relative w-[500px] xs:max-w-[300px] sm:max-w-[400px] md:max-w-[500px] left-[20px] s:left-[180px] l:left-[190px] xs:left-[200px] sm:left-[100px] md:left-[160px] lg:left-[20px] xl:left-[1px] ">
            <Stories />
            <FollowingPost />
       </div>
-      <div className="w-[345px] fixed left-[985px] top-[35px] hidden xl:block ">
+      <div className="w-[345px] relative left-[10px] top-[1px] hidden lg:block ">
         <div className="">
            <MyProfile />
         </div>
