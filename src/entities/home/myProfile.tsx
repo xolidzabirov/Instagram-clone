@@ -10,7 +10,7 @@ const MyProfile = () => {
     // url api user
     let apiUser = "https://instagram-api.softclub.tj/UserProfile/get-my-profile"
 
-    let myId = getToken().sid;
+    let myId = getToken()?.sid;
 
     // states
     let [myProfile, setMyProfile] = useState<any>(null)
