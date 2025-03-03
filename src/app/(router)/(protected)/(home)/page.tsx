@@ -1,8 +1,8 @@
 "use client"
 
-import FollowingPost from "@/entities/followingPost";
-import MyProfile from "@/entities/myProfile";
-import Stories from "@/entities/stories";
+import FollowingPost from "@/entities/home/followingPost";
+import MyProfile from "@/entities/home/myProfile";
+import Stories from "@/entities/home/stories";
 import ButtonFollow from "@/shared/ui/buttonFollow";
 import { useState } from "react";
 

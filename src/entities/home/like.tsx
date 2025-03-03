@@ -2,7 +2,6 @@
 
 import { axiosRequest } from '@/shared/utils/axiosRequest'
 import React, { useState } from 'react'
-import "../app/(router)/(protected)/(home)/page"
 
 const Like = ({ postId, postLike, postLikeCount }: { postId: number | string, postLike: boolean, postLikeCount: number }) => {
     // url api-like
