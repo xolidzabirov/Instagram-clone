@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Popover,
   PopoverContent,
@@ -8,23 +8,27 @@ import {
 } from "../../../../../shared/ui/popover";
 import { useParams } from "next/navigation";
 import axios from "axios";
+import Link from "next/link";
+import { Button } from "@/shared/ui/button";
+import { Camera, Delete, Mic, Settings, Volume2 } from "lucide-react";
+import { useDispatch } from "react-redux";
 
 const GetChatByID = () => {
-  let token = localStorage.getItem("access_token");
-  let idUSer = localStorage.getItem("userID");
-    
-  let [data, setData] = useState([]);
-  let [profileById, setProfileById] = useState([]);
+  const token = localStorage.getItem("access_token");
+  const idUSer = localStorage.getItem("userID");
+
+  const [data, setData] = useState([]);
+  const [profileById, setProfileById] = useState([]);
 
   let [sendmassege, setSendmessage] = useState("");
 
-  let [myProfile, setMyprofile] = useState([]);
+  const [myProfile, setMyprofile] = useState([]);
 
-  let { id } = useParams();
+  const { id } = useParams();
 
   async function getMyProfile2() {
     try {
-      let { data } = await axios.get(
+      const { data } = await axios.get(
         "https://instagram-api.softclub.tj/UserProfile/get-my-profile",
         {
           headers: {
@@ -46,7 +50,7 @@ const GetChatByID = () => {
 
   async function getChatByID() {
     try {
-      let { data } = await axios.get(
+      const { data } = await axios.get(
         `https://instagram-api.softclub.tj/Chat/get-chat-by-id?chatId=${id}`,
         {
           headers: {
@@ -61,7 +65,7 @@ const GetChatByID = () => {
   }
   async function getProfileByID() {
     try {
-      let { data } = await axios.get(
+      const { data } = await axios.get(
         `https://instagram-api.softclub.tj/UserProfile/get-user-profile-by-id?id=${idUSer}`,
         {
           headers: {
@@ -78,7 +82,7 @@ const GetChatByID = () => {
     getChatByID();
     getProfileByID();
     getMyProfile2();
-  }, []);
+  }, [id, idUSer, token]);
 
   const smiles = [
     "😂",
@@ -133,8 +137,11 @@ const GetChatByID = () => {
   function sendSmale(e: any) {
     setSendmessage((sendmassege += e));
   }
-  async function putMassage() {
+  const handleSubmit = async (event) => {
+    event.preventDefault(); // Бо мақсади пешгирии сабмити автоматии форма
+
     try {
+      // Иттилоотро ба сервер фиристед
       await axios.put(
         `https://instagram-api.softclub.tj/Chat/send-message`,
         form,
@@ -143,47 +150,57 @@ const GetChatByID = () => {
             Authorization: `Bearer ${token}`,
           },
         }
-      )
+      );
       getChatByID();
       setFile(null);
       setSendmessage("");
     } catch (error) {
       console.error(error);
     }
-  }
-
+  };
+  let dispatch = useDispatch();
   async function deleteMessage(id) {
     try {
-      await axios.delete(`https://instagram-api.softclub.tj/Chat/delete-message?massageId=${id}`,
+      await axios.delete(
+        `https://instagram-api.softclub.tj/Chat/delete-message?massageId=${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         }
-      )
-      getChatByID()
+      );
+      getChatByID();
     } catch (error) {
       console.error(error);
-      
     }
   }
+  const [cameraPermission, setCameraPermission] = useState<boolean>(false);
+  const [callModal, setCallModal] = useState(false);
+
+  const toggleModal = () => {
+    setCallModal(!callModal);
+  };
+
   return (
     <div>
-      <div className=" w-[390px] lg:w-[720px] p-[10px] border-b border-gray-300 flex items-center justify-between">
-        <div className="flex gap-[5px] items-center">
-          <Image
-            src={`https://instagram-api.softclub.tj/images/${profileById.image}`}
-            alt="Тасвир"
-            width={50}
-            height={0}
-            className="w-[50px] h-[50px] rounded-full object-cover bg-[grey]"
-          />
-          <h1 className="text-[20px] font-bold">{profileById.userName}</h1>
-        </div>
+      <div className=" max-w-[390px] lg:max-w-[720px] p-[10px] border-b border-gray-300 flex items-center justify-between">
+        <Link href={`/${idUSer}`}>
+          <div className="flex gap-[5px] items-center">
+            <Image
+              src={`https://instagram-api.softclub.tj/images/${profileById.image}`}
+              alt=""
+              width={50}
+              height={0}
+              className="w-[50px] h-[50px] rounded-full object-cover bg-[grey]"
+            />
+            <h1 className="text-[20px] font-bold">{profileById.userName}</h1>
+          </div>
+        </Link>
         <div className="flex gap-[10px]">
           <svg
+            onClick={toggleModal}
             aria-label="Audio call"
-            className="x1lliihq x1n2onr6 x5n08af "
+            className="x1lliihq x1n2onr6 x5n08af cursor-pointer"
             fill="currentColor"
             height="24"
             role="img"
@@ -195,7 +212,8 @@ const GetChatByID = () => {
           </svg>
           <svg
             aria-label="Video call"
-            className="x1lliihq x1n2onr6 x5n08af"
+            onClick={toggleModal}
+            className="x1lliihq x1n2onr6 x5n08af cursor-pointer"
             fill="currentColor"
             height="24"
             role="img"
@@ -224,47 +242,64 @@ const GetChatByID = () => {
               strokeWidth="2"
             ></path>
           </svg>
-          <svg
-            aria-label="Conversation information"
-            className="x1lliihq x1n2onr6 x5n08af"
-            fill="currentColor"
-            height="24"
-            role="img"
-            viewBox="0 0 24 24"
-            width="24"
-          >
-            <title>Conversation information</title>
-            <circle
-              cx="12.001"
-              cy="12.005"
-              fill="none"
-              r="10.5"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-            ></circle>
-            <circle cx="11.819" cy="7.709" r="1.25"></circle>
-            <line
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              x1="10.569"
-              x2="13.432"
-              y1="16.777"
-              y2="16.777"
-            ></line>
-            <polyline
-              fill="none"
-              points="10.569 11.05 12 11.05 12 16.777"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-            ></polyline>
-          </svg>
+          <Popover>
+            <PopoverTrigger>
+              <svg
+                aria-label="Conversation information"
+                className="x1lliihq x1n2onr6 x5n08af cursor-pointer"
+                fill="currentColor"
+                height="24"
+                role="img"
+                viewBox="0 0 24 24"
+                width="24"
+              >
+                <title>Conversation information</title>
+                <circle
+                  cx="12.001"
+                  cy="12.005"
+                  fill="none"
+                  r="10.5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                ></circle>
+                <circle cx="11.819" cy="7.709" r="1.25"></circle>
+                <line
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  x1="10.569"
+                  x2="13.432"
+                  y1="16.777"
+                  y2="16.777"
+                ></line>
+                <polyline
+                  fill="none"
+                  points="10.569 11.05 12 11.05 12 16.777"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                ></polyline>
+              </svg>
+            </PopoverTrigger>
+            <PopoverContent>
+              <Link href={`/${idUSer}`}>
+                <h1 className="text-[blue]">Profile</h1>
+              </Link>
+              <h1 className="text-[red] mt-[10px]">Block</h1>
+
+              <h1
+                onClick={() => dispatch(DeleteChats(id))}
+                className="text-[red] mt-[10px] cursor-pointer"
+              >
+                Delete chats
+              </h1>
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
       <div className="w-[370px] lg:w-[720px] h-[500px]  overflow-y-scroll p-[10px]">
@@ -272,7 +307,7 @@ const GetChatByID = () => {
           <div className="w-[100%] flex flex-col  items-center mt-[20px]">
             <Image
               src={`https://instagram-api.softclub.tj/images/${profileById.image}`}
-              alt="Тасвир"
+              alt=""
               width={50}
               height={0}
               className="w-[100px] h-[100px] rounded-full object-cover bg-[grey]"
@@ -285,52 +320,61 @@ const GetChatByID = () => {
           </div>
 
           <div className="mt-[50px]">
-                <div>
-                {data
-                  .sort((a, b) => a.messageId - b.messageId)
-                  .map((e) => {
-                    return (
-                      <div
-                        className={`flex flex-col ${
-                          myProfile.userName == e.userName
-                            ? " items-end"
-                            : " items-start"
-                        }`}
-                      >
-                          <Popover>
-                            <PopoverTrigger asChild>
-                        <h1
-                          className={`text-[15px] ${
-                            myProfile.userName == e.userName
-                              ? "bg-[#3030ff] mt-[10px] p-[10px] w-[200px] rounded-2xl text-[white]"
-                              : "bg-[#cccbcb] mt-[10px] p-[10px] w-[200px] rounded-2xl"
-                          }`}
+            <div>
+              {data
+                .sort((a, b) => a.messageId - b.messageId)
+                .map((e, index) => {
+                  return (
+                    <div
+                      key={index}
+                      className={`flex flex-col ${
+                        myProfile.userName == e.userName
+                          ? " items-end"
+                          : " items-start"
+                      }`}
+                    >
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <h1
+                            className={`text-[15px] ${
+                              myProfile.userName == e.userName
+                                ? "bg-[#3030ff] mt-[10px] p-[10px] w-[200px] rounded-2xl text-[white]"
+                                : "bg-[#cccbcb] mt-[10px] p-[10px] w-[200px] rounded-2xl"
+                            }`}
                           >
-                          {e.messageText}
-                        </h1>
+                            {e.messageText}
+                          </h1>
                         </PopoverTrigger>
                         <PopoverContent className="w-80 h-[70px]">
                           <hr />
-                          <h1 onClick={()=>deleteMessage(e.messageId)} className="mt-[10px] text-[red] cursor-pointer">Delete Message</h1>
+                          <h1
+                            onClick={() => deleteMessage(e.messageId)}
+                            className="mt-[10px] text-[red] cursor-pointer"
+                          >
+                            Delete Message
+                          </h1>
                         </PopoverContent>
                       </Popover>
-                        {e.file && (
-                          <Image
+                      {e.file && (
+                        <Image
                           src={`https://instagram-api.softclub.tj/images/${e.file}`}
                           alt="Тасвир"
                           width={50}
                           height={0}
                           className="w-[200px] h-[200px] object-cover bg-[grey] mt-[10px]"
-                          />
-                        )}
-                      </div>
-                    );
-                  })}
-                  </div>
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+            </div>
           </div>
         </div>
       </div>
-      <div className="flex items-center border rounded-full px-4 py-3 w-[90%] m-auto bg-white  shadow-md">
+      <form
+        className="flex items-center border rounded-full  px-4 py-3 w-[90%] m-auto bg-white shadow-md"
+        onSubmit={handleSubmit}
+      >
         <Popover>
           <PopoverTrigger asChild>
             <svg
@@ -352,7 +396,7 @@ const GetChatByID = () => {
               <div className="flex flex-wrap mt-[10px]">
                 {smiles.map((e) => {
                   return (
-                    <h1 onClick={() => sendSmale(e)} className="text-[30px]">
+                    <h1 key={e} onClick={() => sendSmale(e)} className="text-[30px]">
                       {e}
                     </h1>
                   );
@@ -381,26 +425,29 @@ const GetChatByID = () => {
           className="flex-1 px-2 outline-none text-gray-700 dark:bg-[white]"
         />
         <div className="flex gap-2">
-          <svg
-            onClick={putMassage}
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-send-horizontal dark:text-[black]"
-          >
-            <path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z" />
-            <path d="M6 12h16" />
-          </svg>
+          <button
+          type="submit">
+            
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-send-horizontal dark:text-[black] cursor-pointer"
+            >
+              <path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z" />
+              <path d="M6 12h16" />
+            </svg>
+          </button>
           <svg
             onClick={() => document.getElementById("fileInput").click()}
             aria-label="Add Photo or Video"
-            className="x1lliihq x1n2onr6 x5n08af dark:text-[black]"
+            className="x1lliihq x1n2onr6 x5n08af dark:text-[black] cursor-pointer"
             fill="currentColor"
             height="24"
             role="img"
@@ -430,7 +477,7 @@ const GetChatByID = () => {
           </svg>
           <svg
             aria-label="Choose a GIF or sticker"
-            className="x1lliihq x1n2onr6 x5n08af dark:text-[black]"
+            className="x1lliihq x1n2onr6 x5n08af dark:text-[black] cursor-pointer"
             fill="currentColor"
             height="24"
             role="img"
@@ -467,7 +514,7 @@ const GetChatByID = () => {
           </svg>
           <svg
             aria-label="Like"
-            className="x1lliihq x1n2onr6 x5n08af dark:text-[black]"
+            className="x1lliihq x1n2onr6 x5n08af dark:text-[black] cursor-pointer"
             fill="currentColor"
             height="24"
             role="img"
@@ -485,7 +532,102 @@ const GetChatByID = () => {
             onChange={handleFileChange}
           />
         </div>
-      </div>
+      </form>
+
+      {callModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75">
+          <div className="flex flex-col md:flex-row w-full max-w-4xl h-[500px] bg-black text-white">
+            <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
+              <div className="flex flex-col items-center justify-center space-y-4 max-w-md text-center">
+                <h2 className="text-xl font-medium">
+                  Allow Instagram to use your camera so others can see you
+                </h2>
+                <p className="text-sm text-gray-400">
+                  You can turn off your camera at any time.
+                </p>
+                <Button
+                  onClick={() => setCameraPermission(true)}
+                  className="bg-transparent hover:bg-transparent text-blue-500 hover:text-blue-400 p-0"
+                >
+                  Use camera
+                </Button>
+              </div>
+
+              {/* Video Controls */}
+              <div className="absolute bottom-8 flex items-center justify-center space-x-4 w-full">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="rounded-full bg-gray-800 border-none hover:bg-gray-700 h-12 w-12"
+                >
+                  <Camera className="h-5 w-5" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="rounded-full bg-gray-800 border-none hover:bg-gray-700 h-12 w-12"
+                >
+                  <Mic className="h-5 w-5" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="rounded-full bg-gray-800 border-none hover:bg-gray-700 h-12 w-12"
+                >
+                  <Volume2 className="h-5 w-5" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="rounded-full bg-gray-800 border-none hover:bg-gray-700 h-12 w-12"
+                >
+                  <Settings className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="flex-1 flex flex-col items-center justify-center p-6 border-l border-gray-800">
+              <div className="flex flex-col items-center justify-center space-y-4">
+                <div className="relative h-24 w-24 rounded-full overflow-hidden border-2 border-gray-700">
+                  <Image
+                    src={`https://instagram-api.softclub.tj/images/${profileById.image}`}
+                    alt="Profile picture"
+                    width={96}
+                    height={96}
+                    className="object-cover"
+                  />
+                </div>
+                <h2 className="text-xl font-medium">
+                  {profileById.userName || "жавунов имрон"}
+                </h2>
+                <p className="text-sm text-gray-400">Ready to call?</p>
+                <Button className="bg-blue-500 hover:bg-blue-600 text-white rounded-full px-6">
+                  Start call
+                </Button>
+              </div>
+            </div>
+            <button
+              onClick={toggleModal}
+              className="absolute top-4 right-4 text-white hover:text-gray-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
