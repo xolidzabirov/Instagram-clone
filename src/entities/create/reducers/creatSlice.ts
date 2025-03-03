@@ -21,6 +21,23 @@ export const addPostFailure = (error) => ({
   payload: error,
 });
 
+export const createPost = createAsyncThunk(
+  "posts/createPost",
+  async (postData, { rejectWithValue }) => {
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(postData),
+      });
+      if (!response.ok) throw new Error("Failed to create post");
+      return await response.json();
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  }
+);
+
 export const creatSlice = createSlice({
   name: "create",
   initialState: {
