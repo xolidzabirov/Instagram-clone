@@ -75,7 +75,7 @@ export default function PageDefaultChat() {
       console.error(error)
     }
   }
-
+  
   async function getChats() {
     try {
        await axios.get(
