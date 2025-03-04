@@ -1,6 +1,56 @@
-import React from 'react'
+import { axiosRequest } from '@/shared/utils/axiosRequest';
+import React, { useEffect, useRef, useState } from 'react'
 
-const CommentModal = ({ modal, setModal, like, setLike, likeCount, setLikeCount, comments, getMediaType }:{ modal: any, setModal: any, like: any, setLike: any, likeCount: any, setLikeCount: any, comments: any, getMediaType: any }) => {
+const CommentModal = ({ modal, setModal, postId }: { modal: any, setModal: any, postId: any }) => {
+    // url-api
+    let api = "https://instagram-api.softclub.tj"
+
+    // states
+    let [data, setData] = useState<any>({})
+    let [playingVideoId, setPlayingVideoId] = useState<string | null>(null)
+    let [sound, setSound] = useState<boolean>(false)
+
+
+    // typeof image
+    const getMediaType = (file: string) => {
+        if (!file || typeof file !== 'string') return "unknown";
+        const ext = file.split(".").pop()?.toLowerCase() || "";
+        if (["mp4", "webm", "ogg"].includes(ext)) return "video";
+        if (["jpg", "jpeg", "png", "webp", "svg"].includes(ext)) return "image";
+        return "unknown";
+    };
+
+    // pause
+    const videoRef = useRef<any>(null)
+    const togglePlayPause = (postId: string) => {
+        const video = videoRef.current;
+        if (video) {
+            if (video.paused) {
+                video.play();
+                setPlayingVideoId(postId);
+                console.log(postId);
+            } else {
+                video.pause();
+                setPlayingVideoId(postId);
+            }
+        }
+    };
+
+
+    // get postById
+    async function getPostById() {
+        try {
+            let { data } = await axiosRequest(`${api}/Post/get-post-by-id?id=${postId}`)
+            setData(data)
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    // useEffect
+    useEffect(() => {
+        getPostById()
+    }, [])
     return (
         <div>
             {
@@ -24,14 +74,14 @@ const CommentModal = ({ modal, setModal, like, setLike, likeCount, setLikeCount,
                             </button>
                             <div className="">
                                 {
-                                    getMediaType(followingPosts[index].images[0]) === "video" && (
+                                    getMediaType(data.images[0]) === "video" && (
                                         <div className="w-[400px] h-[430px] ">
                                             <video
                                                 ref={videoRef}
                                                 muted={!sound}
                                                 loop
                                                 className='w-full h-full '
-                                                src={`${url}/images/${followingPosts[index].images[0]}`}>
+                                                src={`${api}/images/${data.images[0]}`}>
                                             </video>
                                             {sound ? (
                                                 <svg
@@ -60,9 +110,9 @@ const CommentModal = ({ modal, setModal, like, setLike, likeCount, setLikeCount,
                                                 >
                                                     <title>Звук выключен</title>
                                                     <path
-                                                        clip-rule="evenodd"
+                                                        clipRule="evenodd"
                                                         d="M1.5 13.3c-.8 0-1.5.7-1.5 1.5v18.4c0 .8.7 1.5 1.5 1.5h8.7l12.9 12.9c.9.9 2.5.3 2.5-1v-9.8c0-.4-.2-.8-.4-1.1l-22-22c-.3-.3-.7-.4-1.1-.4h-.6zm46.8 31.4-5.5-5.5C44.9 36.6 48 31.4 48 24c0-11.4-7.2-17.4-7.2-17.4-.6-.6-1.6-.6-2.2 0L37.2 8c-.6.6-.6 1.6 0 2.2 0 0 5.7 5 5.7 13.8 0 5.4-2.1 9.3-3.8 11.6L35.5 32c1.1-1.7 2.3-4.4 2.3-8 0-6.8-4.1-10.3-4.1-10.3-.6-.6-1.6-.6-2.2 0l-1.4 1.4c-.6.6-.6 1.6 0 2.2 0 0 2.6 2 2.6 6.7 0 1.8-.4 3.2-.9 4.3L25.5 22V1.4c0-1.3-1.6-1.9-2.5-1L13.5 10 3.3-.3c-.6-.6-1.5-.6-2.1 0L-.2 1.1c-.6.6-.6 1.5 0 2.1L4 7.6l26.8 26.8 13.9 13.9c.6.6 1.5.6 2.1 0l1.4-1.4c.7-.6.7-1.6.1-2.2z"
-                                                        fill-rule="evenodd"
+                                                        fillRule="evenodd"
                                                     ></path>
                                                 </svg>
                                             )
@@ -71,17 +121,17 @@ const CommentModal = ({ modal, setModal, like, setLike, likeCount, setLikeCount,
                                     )
                                 }
                                 {
-                                    getMediaType(followingPosts[index].images[0]) === "image" && (
+                                    getMediaType(data.images[0]) === "image" && (
                                         <div className="w-[400px] h-[430px] ">
-                                            <img className='w-full h-full ' src={`${url}/images/${followingPosts[index].images[0]}`} alt="Image Home" />
+                                            <img className='w-full h-full ' src={`${api}/images/${data.images[0]}`} alt="Image Home" />
                                         </div>
                                     )
                                 }
                             </div>
                             <div className="">
                                 <div className="flex  ">
-                                    <img className='w-[35px] h-[35px] rounded-[50%] ' src={e.userImage ? `${url}/images/${e.userImage}` : "https://as1.ftcdn.net/v2/jpg/03/46/83/96/1000_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg"} alt="" />
-                                    <p>{e.userName}</p>
+                                    <img className='w-[35px] h-[35px] rounded-[50%] ' src={data.userImage ? `${api}/images/${data.userImage}` : "https://as1.ftcdn.net/v2/jpg/03/46/83/96/1000_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg"} alt="" />
+                                    <p>{data.userName}</p>
                                 </div>
                             </div>
                         </div>

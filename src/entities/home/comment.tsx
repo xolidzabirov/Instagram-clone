@@ -559,7 +559,7 @@ const Comment: React.FC<CommentProps> = ({ setModal, postId, commentCount }) => 
                             😊
                         </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56 p-2 overflow-y-scroll ">
+                    <DropdownMenuContent className="w-[250px] h-[200px] p-2 flex flex-col overflow-auto">
                         {emojiCategories.map((category) => (
                             <div key={category.title}>
                                 <DropdownMenuLabel>{category.title}</DropdownMenuLabel>

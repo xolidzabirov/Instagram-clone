@@ -19,17 +19,11 @@ const FollowingPost = () => {
 
     // states
     let [followingPosts, setFollowingPosts] = useState<ITodo[]>([])
-    let [data, setData] = useState<any>([]);
-    let [users, setUsers] = useState<any>([]);
     let [settingsModal, setSettingModal] = useState<boolean>(false)
     let [sound, setSound] = useState<boolean>(false)
-    let [post, setPost] = useState<any>([]);
+    let [postId, setPostId] = useState<number>(0);
     let [playingVideoId, setPlayingVideoId] = useState<string | null>(null)
     let [modal, setModal] = useState<boolean>(false);
-    let [index, setIndex] = useState<number>(0)
-    let [comments, setComments] = useState<any>([]);
-    let [like, setLike] = useState<boolean>(false)
-    let [likeCount, setLikeCount] = useState<number>(0)
     let [shareModal, setShareModal] = useState<boolean>(false)
     let [followingUserState, setFollowingUserState] = useState<boolean>(false)
 
@@ -50,7 +44,7 @@ const FollowingPost = () => {
     };
 
     const getMediaType = (file: string) => {
-        if (!file) return "unknown";
+        if (!file || typeof file !== 'string') return "unknown";
         const ext = file.split(".").pop()?.toLowerCase() || "";
         if (["mp4", "webm", "ogg"].includes(ext)) return "video";
         if (["jpg", "jpeg", "png", "webp", "svg"].includes(ext)) return "image";
@@ -134,7 +128,11 @@ const FollowingPost = () => {
                             </div>
                             <svg onClick={() => setSettingModal(true)} aria-label="Дополнительно" className="x1lliihq x1n2onr6 x5n08af font-bold text-[20px] " fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                 <title>Дополнительно</title>
-                                <circle cx="12" cy="12" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle>
+                                <circle cx="12" cy="12" r="1.5">
+                                </circle><circle cx="6" cy="12" r="1.5">
+                                </circle>
+                                <circle cx="18" cy="12" r="1.5">
+                                </circle>
                             </svg>
                         </div>
                         {/* <Carousel className="w-full max-w-xs">
@@ -159,7 +157,7 @@ const FollowingPost = () => {
                                         <div onClick={() => setSound(!sound)} className="x9f619 x78zum5 x14yjl9h xudhj91 x18nykt9 xww2gxu x1yztbdb xktsk01 x1y1aw1k x1sxyh0 xwib8y2 xurb0ha x1uhb9sk x1plvlek xryxfnj x1c4vz4f x2lah0s xdt5ytf xqjyukv x1qjc9v5 x1oa3qoh x1nhvcw1 x1wunsqr relative left-[428px] bottom-[45px] bg-[#262626] w-[28px] h-[28px] p-[8px_0px_0px_8px] rounded-[50%] z-[10] ">
                                             <svg aria-label="Звук выключен" className="x1lliihq x1n2onr6 x9bdzbf text-[25px] font-semibold text-[white] text-center " fill="currentColor" height="12" role="img" viewBox="0 0 48 48" width="12">
                                                 <title>Звук выключен</title>
-                                                <path clip-rule="evenodd" d="M1.5 13.3c-.8 0-1.5.7-1.5 1.5v18.4c0 .8.7 1.5 1.5 1.5h8.7l12.9 12.9c.9.9 2.5.3 2.5-1v-9.8c0-.4-.2-.8-.4-1.1l-22-22c-.3-.3-.7-.4-1.1-.4h-.6zm46.8 31.4-5.5-5.5C44.9 36.6 48 31.4 48 24c0-11.4-7.2-17.4-7.2-17.4-.6-.6-1.6-.6-2.2 0L37.2 8c-.6.6-.6 1.6 0 2.2 0 0 5.7 5 5.7 13.8 0 5.4-2.1 9.3-3.8 11.6L35.5 32c1.1-1.7 2.3-4.4 2.3-8 0-6.8-4.1-10.3-4.1-10.3-.6-.6-1.6-.6-2.2 0l-1.4 1.4c-.6.6-.6 1.6 0 2.2 0 0 2.6 2 2.6 6.7 0 1.8-.4 3.2-.9 4.3L25.5 22V1.4c0-1.3-1.6-1.9-2.5-1L13.5 10 3.3-.3c-.6-.6-1.5-.6-2.1 0L-.2 1.1c-.6.6-.6 1.5 0 2.1L4 7.6l26.8 26.8 13.9 13.9c.6.6 1.5.6 2.1 0l1.4-1.4c.7-.6.7-1.6.1-2.2z" fill-rule="evenodd">
+                                                <path clipRule="evenodd" d="M1.5 13.3c-.8 0-1.5.7-1.5 1.5v18.4c0 .8.7 1.5 1.5 1.5h8.7l12.9 12.9c.9.9 2.5.3 2.5-1v-9.8c0-.4-.2-.8-.4-1.1l-22-22c-.3-.3-.7-.4-1.1-.4h-.6zm46.8 31.4-5.5-5.5C44.9 36.6 48 31.4 48 24c0-11.4-7.2-17.4-7.2-17.4-.6-.6-1.6-.6-2.2 0L37.2 8c-.6.6-.6 1.6 0 2.2 0 0 5.7 5 5.7 13.8 0 5.4-2.1 9.3-3.8 11.6L35.5 32c1.1-1.7 2.3-4.4 2.3-8 0-6.8-4.1-10.3-4.1-10.3-.6-.6-1.6-.6-2.2 0l-1.4 1.4c-.6.6-.6 1.6 0 2.2 0 0 2.6 2 2.6 6.7 0 1.8-.4 3.2-.9 4.3L25.5 22V1.4c0-1.3-1.6-1.9-2.5-1L13.5 10 3.3-.3c-.6-.6-1.5-.6-2.1 0L-.2 1.1c-.6.6-.6 1.5 0 2.1L4 7.6l26.8 26.8 13.9 13.9c.6.6 1.5.6 2.1 0l1.4-1.4c.7-.6.7-1.6.1-2.2z" fillRule="evenodd">
                                                 </path>
                                             </svg>
                                         </div>
@@ -183,26 +181,22 @@ const FollowingPost = () => {
                                     <Like postLikeCount={e.postLikeCount} postLike={e.postLike} postId={e.postId} />
                                     <div onClick={() => {
                                         setModal(true);
-                                        setPost(e);
-                                        setLike(e.postLike);
-                                        setLikeCount(e.postLikeCount);
-                                        setComments(e.comments);
-                                        setIndex(index);
+                                        setPostId(e.postId);
                                     }} className="x1i10hfl x972fbf xcfux6l x1qhh985 xm0m39n x9f619 xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x16tdsg8 x1hl2dhg xggy1nq x1a2a7pz x6s0dn4 xjbqb8w x1ejq31n xd10rxx x1sy0etr x17r0tee x1ypdohk x78zum5 xl56j7k x1y1aw1k x1sxyh0 xwib8y2 xurb0ha xcdnw81" role="button" tabindex="0"><div className="x6s0dn4 x78zum5 xdt5ytf xl56j7k">
                                             <svg aria-label="Комментировать" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                                 <title>Комментировать</title>
-                                                <path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+                                                <path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="2">
                                                 </path>
                                             </svg>
                                         </div>
                                     </div>
-                                    <CommentModal like={like} setLike={setLike} likeCount={likeCount} setLikeCount={setLikeCount} getMediaType={getMediaType} comments={comments} modal={modal} setModal={setModal} />
+                                    <CommentModal postId={postId} modal={modal} setModal={setModal} />
                                     <div className="x1i10hfl x1qjc9v5 xjbqb8w xjqpnuy xa49m3k xqeqjp1 x2hbi6w x13fuv20 xu3j5b3 x1q0q8m5 x26u7qi x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x1ypdohk xdl72j9 x2lah0s xe8uvvx xdj266r x11i5rnm xat24cr x1mh8g0r x2lwn1j xeuugli x1n2onr6 x16tdsg8 x1hl2dhg xggy1nq x1ja2u2z x1t137rt x1o1ewxj x3x9cwd x1e5q0jg x13rtm0m x3nfvp2 x1q0g3np x87ps6o x1lku1pv x1a2a7pz x1mywscw x1y1aw1k x1sxyh0 xwib8y2 xurb0ha relative left-[18px] " role="button" tabindex="0">
                                         <svg aria-label="Поделиться" className="x1lliihq x1n2onr6 xyb1xck" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
                                             <title>Поделиться</title>
-                                            <line fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" x1="22" x2="9.218" y1="3" y2="10.083">
+                                            <line fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="2" x1="22" x2="9.218" y1="3" y2="10.083">
                                             </line>
-                                            <polygon fill="none" points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+                                            <polygon fill="none" points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334" stroke="currentColor" strokeLinejoin="round" strokeWidth="2">
                                             </polygon>
                                         </svg>
                                         <div className="x1ey2m1c xds687c x17qophe xg01cxk x47corl x10l6tqk x13vifvy x1ebt8du x19991ni x1dhq9h x1o1ewxj x3x9cwd x1e5q0jg x13rtm0m" role="none" data-visualcompletion="ignore">

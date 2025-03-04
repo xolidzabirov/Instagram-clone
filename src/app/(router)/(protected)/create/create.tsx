@@ -26,7 +26,7 @@ export default function Create({isOpen , setIsOpen} : {isOpen:boolean , setIsOpe
   const filesRef = useRef(null);
   const [img, setImg] = useState(null)
 
-  const handleFileChange = (e) => {
+  const handleFileChange = (e: any) => {
     const filess = e.target.files;
     if (filess && filess[0]) {
       setFiles(filess);
