@@ -10,7 +10,7 @@ const MyProfile = () => {
     // url api user
     let apiUser = "https://instagram-api.softclub.tj/UserProfile/get-my-profile"
 
-    let myId = getToken().sid;
+    let myId = getToken()?.sid;
 
     // states
     let [myProfile, setMyProfile] = useState<any>(null)
@@ -40,7 +40,7 @@ const MyProfile = () => {
                     myProfile && (
                         <div className="flex items-center justify-between ">
                             <div className="flex items-center gap-[25px] ">
-                                <img className='w-[70px] h-[70px] rounded-[50%] ' src={myProfile.image ? `https://instagram-api.softclub.tj/images/${myProfile.image}` : "https://as1.ftcdn.net/v2/jpg/03/46/83/96/1000_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg"} alt="" />
+                                <img className='w-[45px] h-[45px] rounded-[50%] ' src={myProfile.image ? `https://instagram-api.softclub.tj/images/${myProfile.image}` : "https://as1.ftcdn.net/v2/jpg/03/46/83/96/1000_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg"} alt="" />
                                 <div className="">
                                     <h2>{myProfile.firstName}</h2>
                                     <h2>{myProfile.userName}</h2>

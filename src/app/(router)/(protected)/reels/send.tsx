@@ -88,8 +88,8 @@ const Dialog_Send: React.FC<any> = ({ elem }) => {
             <line
               fill="none"
               stroke="currentColor"
-              stroke-linejoin="round"
-              stroke-width="2"
+              strokeLinejoin="round"
+              strokeWidth="2"
               x1="22"
               x2="9.218"
               y1="3"
@@ -100,7 +100,7 @@ const Dialog_Send: React.FC<any> = ({ elem }) => {
               points="11.698 20.334 22 3.001 2 3.001 9.218 10.084 11.698 20.334"
               stroke="currentColor"
               strokeLinejoin="round"
-              stroke-width="2"
+              strokeWidth="2"
             ></polygon>
           </svg>
         </DialogTrigger>
@@ -124,16 +124,16 @@ const Dialog_Send: React.FC<any> = ({ elem }) => {
                 d="M19 10.5A8.5 8.5 0 1 1 10.5 2a8.5 8.5 0 0 1 8.5 8.5Z"
                 fill="none"
                 stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
               ></path>
               <line
                 fill="none"
                 stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
                 x1="16.511"
                 x2="22"
                 y1="16.511"
@@ -177,9 +177,9 @@ const Dialog_Send: React.FC<any> = ({ elem }) => {
                       fill="none"
                       points="21.648 5.352 9.002 17.998 2.358 11.358"
                       stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="3"
                     ></polyline>
                   </svg>
                 </div>

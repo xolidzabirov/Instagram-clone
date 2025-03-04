@@ -1,4 +1,3 @@
-import  chatByIdReducer  from '@/entities/chats/reducer/chatByIdSlice'
 import  chatsReducer  from '@/entities/chats/reducer/chatsSlice'
 import creatReducer from '@/entities/create/reducers/creatSlice'
 import searchReducer from '@/entities/search/reducers/searchSlice'
@@ -8,7 +7,6 @@ import { configureStore } from '@reduxjs/toolkit'
 export const store = configureStore({
   reducer: {
     chats:chatsReducer,
-    chatById:chatByIdReducer,
     create: creatReducer,
     search: searchReducer
   },

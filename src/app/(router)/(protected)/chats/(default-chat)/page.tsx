@@ -10,9 +10,11 @@ import {
 } from "../../../../../shared/ui/dialog";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import { getChats } from "@/entities/chats/api/chats";
 
 export default function PageDefaultChat() {
-  let idUser = getToken().sid;
+  let idUser = getToken()?.sid;
   let token = localStorage.getItem("access_token");
   let [search, setSearch] = useState("");
   let [subscriptions, setsubscriptions] = useState([]);
@@ -62,7 +64,8 @@ export default function PageDefaultChat() {
       console.error(error);
     }
   }
-
+  
+  let dispatch=useDispatch()
   async function createChats(id:any) {
     try {
       await axios.post(`https://instagram-api.softclub.tj/Chat/create-chat?receiverUserId=${id}`,{},{
@@ -70,30 +73,11 @@ export default function PageDefaultChat() {
           Authorization: `Bearer ${token}`,
         },
       })
-      getChats()
+      dispatch(getChats())
     } catch (error) {
       console.error(error)
     }
   }
-
-  async function getChats() {
-    try {
-       await axios.get(
-        `https://instagram-api.softclub.tj/Chat/get-chats`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      )
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
-  useEffect(() => {
-    getChats()
-  }, []);
 
 
   return (

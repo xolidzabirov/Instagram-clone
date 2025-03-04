@@ -515,7 +515,6 @@ const emojiCategories = [
 const Comment: React.FC<CommentProps> = ({ setModal, postId, commentCount }) => {
     const [commentCounter, setCommentCounter] = useState<number>(commentCount);
     const [commentValue, setCommentValue] = useState<string>("");
-
     const sendSmile = (emoji: string) => setCommentValue((prev) => prev + emoji);
 
     const postComment = async (event: React.FormEvent) => {

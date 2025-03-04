@@ -7,4 +7,10 @@ export const getChats=createAsyncThunk("chats/getChats", async()=>{
     return data.data
 })
 
+export const DeleteChats=createAsyncThunk('chats/deleteChats',async(id:any,{dispatch})=>
+{
+    await axiosRequest.delete(`/Chat/delete-chat?chatId=${id}`)
+    dispatch(getChats())
+}
+)
 
